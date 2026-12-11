@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope — Canlı Səsli Otaq</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: radial-gradient(circle at top right, #3b1d60, #120b24 70%); color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; padding: 14px; }
+    .app { width: 100%; max-width: 460px; background: rgba(26, 17, 48, 0.94); border-radius: 20px; padding: 16px; border: 1px solid rgba(251, 191, 36, 0.3); }
+    h2 { margin: 0 0 12px; font-size: 20px; text-align: center; color: #fbbf24; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(167, 139, 250, 0.35); background: #120b24; color: #fff; }
+    button { padding: 10px 14px; border-radius: 10px; border: none; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.4; }
+    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+    .seat { background: rgba(46, 29, 82, 0.75); border-radius: 12px; padding: 10px 4px; text-align: center; border: 2px solid rgba(167, 139, 250, 0.2); cursor: pointer; }
+    .seat.occupied { border-color: #fbbf24; }
+    .avatar { font-size: 20px; margin-bottom: 4px; }
+    .name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat { height: 150px; overflow-y: auto; background: #0e081d; border-radius: 12px; padding: 10px; font-size: 13px; margin-bottom: 10px; }
+    .gift { color: #fde68a; font-weight: 700; }
+    .btn-gift { background: #f59e0b; color: #120b24; }
+    .btn-warn { background: #be123c; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>Hope — Canlı Səsli Otaq</h2>
+    <div class="row">
+      <input id="nameInput" placeholder="Adınız" value="Aysel" />
+      <input id="roomInput" placeholder="Otaq adı" value="hope-global" />
+      <button onclick="joinRoom()">Qoşul</button>
+    </div>
+    <div class="seats" id="seatsGrid"></div>
+    <div class="row">
+      <button id="muteBtn" onclick="toggleMic()" disabled>Mik: Açıq</button>
+      <button id="leaveBtn" onclick="leaveSeat()" class="btn-warn" disabled>Yerdən qalx</button>
+      <button id="giftBtn" onclick="sendGift()" class="btn-gift" disabled>🎁 Hədiyyə</button>
+    </div>
+    <div class="chat" id="chatBox"></div>
+    <div class="row">
+      <input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()">Göndər</button>
+    </div>
+    <div id="audios"></div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const peers = {};
+    let localStream = null, currentRoom = '', muted = false;
+    const rtc = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+    function renderSeats(seats) {
+      const g = document.getElementById('seatsGrid');
+      g.innerHTML = '';
+      seats.forEach((s, i) => {
+        const d = document.createElement('div');
+        d.className = 'seat' + (s ? ' occupied' : '');
+        d.onclick = () => { if (!s && currentRoom) socket.emit('take-seat', { roomId: currentRoom, seatIndex: i }); };
+        d.innerHTML = `<div class="avatar">${s ? (s.muted ? '🔇' : '🎙️') : '+'}</div><div class="name">${s ? s.name : 'Boş yer'}</div>`;
+        g.appendChild(d);
+      });
+    }
+
+    async function joinRoom() {
+      const userName = document.getElementById('nameInput').value.trim();
+      currentRoom = document.getElementById('roomInput').value.trim();
+      if (!currentRoom) return;
+      if (!localStream) localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      ['muteBtn', 'leaveBtn', 'giftBtn'].forEach(id => document.getElementById(id).disabled = false);
+      socket.emit('join-room', { roomId: currentRoom, userName });
+      addLog('Sistem', `"${currentRoom}" otağına qoşuldunuz.`);
+    }
+
+    function createPC(id) {
+      const pc = new RTCPeerConnection(rtc);
+      localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      pc.ontrack = (e) => {
+        let a = document.getElementById('a-' + id);
+        if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); }
+        a.srcObject = e.streams[0];
+      };
+      pc.onicecandidate = (e) => { if (e.candidate) socket.emit('ice-candidate', { targetId: id, candidate: e.candidate }); };
+      peers[id] = pc;
+      return pc;
+    }
+
+    socket.on('room-state', ({ seats }) => renderSeats(seats));
+    socket.on('seats-updated', renderSeats);
+    socket.on('user-joined', async ({ peerId, name }) => {
+      addLog('Sistem', `${name} qoşuldu.`);
+      const pc = createPC(peerId);
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      socket.emit('offer', { targetId: peerId, offer });
+    });
+    socket.on('offer', async ({ senderId, offer }) => {
+      const pc = createPC(senderId);
+      await pc.setRemoteDescription(new RTCSessionDescription(offer));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      socket.emit('answer', { targetId: senderId, answer });
+    });
+    socket.on('answer', async ({ senderId, answer }) => { if (peers[senderId]) await peers[senderId].setRemoteDescription(new RTCSessionDescription(answer)); });
+    socket.on('ice-candidate', async ({ senderId, candidate }) => { if (peers[senderId]) await peers[senderId].addIceCandidate(new RTCIceCandidate(candidate)); });
+    socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); });
+    socket.on('chat-message', ({ sender, text }) => addLog(sender, text));
+    socket.on('gift-received', ({ sender, giftName, coins }) => addLog('🎁', `${sender} ${giftName} (${coins} Coin) göndərdi!`, true));
+
+    function toggleMic() { muted = !muted; localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('muteBtn').innerText = muted ? 'Mik: Bağlı' : 'Mik: Açıq'; socket.emit('toggle-mute', { roomId: currentRoom, muted }); }
+    function leaveSeat() { socket.emit('leave-seat', { roomId: currentRoom }); }
+    function sendChat() { const i = document.getElementById('chatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } }
+    function sendGift() { if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: 'Qızılgül', coins: 100 }); }
+    function addLog(s, t, g = false) { const b = document.getElementById('chatBox'); const d = document.createElement('div'); if (g) d.className = 'gift'; d.innerText = `${s}: ${t}`; b.appendChild(d); b.scrollTop = b.scrollHeight; }
+    renderSeats(Array(8).fill(null));
+  </script>
+</body>
+</html>
