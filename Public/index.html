@@ -1,119 +1,223 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hope — Canlı Səsli Otaq</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hope — Canlı Səsli Otaq və Agentlik</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: radial-gradient(circle at top right, #3b1d60, #120b24 70%); color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; padding: 14px; }
-    .app { width: 100%; max-width: 460px; background: rgba(26, 17, 48, 0.94); border-radius: 20px; padding: 16px; border: 1px solid rgba(251, 191, 36, 0.3); }
-    h2 { margin: 0 0 12px; font-size: 20px; text-align: center; color: #fbbf24; }
-    .row { display: flex; gap: 8px; margin-bottom: 10px; }
-    input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(167, 139, 250, 0.35); background: #120b24; color: #fff; }
-    button { padding: 10px 14px; border-radius: 10px; border: none; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; }
-    button:disabled { opacity: 0.4; }
-    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
-    .seat { background: rgba(46, 29, 82, 0.75); border-radius: 12px; padding: 10px 4px; text-align: center; border: 2px solid rgba(167, 139, 250, 0.2); cursor: pointer; }
-    .seat.occupied { border-color: #fbbf24; }
-    .avatar { font-size: 20px; margin-bottom: 4px; }
-    .name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat { height: 150px; overflow-y: auto; background: #0e081d; border-radius: 12px; padding: 10px; font-size: 13px; margin-bottom: 10px; }
-    .gift { color: #fde68a; font-weight: 700; }
-    .btn-gift { background: #f59e0b; color: #120b24; }
-    .btn-warn { background: #be123c; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #3b1d60, #110a22 70%); color: #f8fafc; margin: 0; min-height: 100vh; overflow-x: hidden; }
+    .glass-card { background: rgba(27, 17, 50, 0.92); border: 1px solid rgba(251, 191, 36, 0.22); }
+    .gold-btn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #140b29; }
+    .purple-btn { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #ffffff; }
+    .speaking-ring { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.9), 0 0 16px rgba(251, 191, 36, 0.5); }
   </style>
 </head>
-<body>
-  <div class="app">
-    <h2>Hope — Canlı Səsli Otaq</h2>
-    <div class="row">
-      <input id="nameInput" placeholder="Adınız" value="Aysel" />
-      <input id="roomInput" placeholder="Otaq adı" value="hope-global" />
-      <button onclick="joinRoom()">Qoşul</button>
+<body class="flex justify-center p-0 sm:p-4">
+  <div class="w-full max-w-md min-h-screen sm:min-h-[820px] glass-card sm:rounded-3xl flex flex-col overflow-hidden relative">
+    <header class="px-4 py-3 border-b border-amber-400/20 flex items-center justify-between bg-[#160d2b] shrink-0">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-700 to-amber-500 flex items-center justify-center text-lg border border-amber-400/40">🎙️</div>
+        <div><h1 class="text-base font-bold text-amber-300 leading-tight">Hope</h1><p class="text-[11px] text-purple-300">Canlı Səsli Platforma</p></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="myNameInput" type="text" value="Aysel" placeholder="Adınız" class="w-24 px-2.5 py-1 rounded-lg bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+        <button id="coinBadgeBtn" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold">🪙 <span id="headerCoins">2,500</span></button>
+      </div>
+    </header>
+
+    <div id="toastBox" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden">
+      <div id="toastMsg" class="px-4 py-2 rounded-xl bg-amber-400 text-[#140b29] text-xs font-bold shadow-xl"></div>
     </div>
-    <div class="seats" id="seatsGrid"></div>
-    <div class="row">
-      <button id="muteBtn" onclick="toggleMic()" disabled>Mik: Açıq</button>
-      <button id="leaveBtn" onclick="leaveSeat()" class="btn-warn" disabled>Yerdən qalx</button>
-      <button id="giftBtn" onclick="sendGift()" class="btn-gift" disabled>🎁 Hədiyyə</button>
+
+    <main class="flex-1 overflow-y-auto p-4 pb-24">
+      <section id="view-rooms" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-purple-100">Canlı Səsli Otaqlar</h2>
+          <button id="openCreateRoomBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">+ Otaq Aç</button>
+        </div>
+        <div id="roomsList" class="space-y-2.5"></div>
+      </section>
+
+      <section id="view-room" class="hidden space-y-3">
+        <div class="flex items-center justify-between bg-purple-950/70 p-3 rounded-2xl border border-purple-500/25">
+          <div class="min-w-0 pr-2">
+            <h2 id="activeRoomTitle" class="text-sm font-bold text-white truncate">hope-global</h2>
+            <p class="text-[11px] text-emerald-400">● Canlı WebRTC Səs Bağlantısı</p>
+          </div>
+          <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold shrink-0">Otaqlar</button>
+        </div>
+
+        <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-amber-400/25 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-purple-200">⚡ Hope (<span id="pkLeftScore">1,200</span>)</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px]">PK Canlı</span>
+            <span class="text-amber-300">(<span id="pkRightScore">950</span>) Rəqib 🔥</span>
+          </div>
+          <div class="w-full h-2 bg-amber-500/30 rounded-full overflow-hidden flex">
+            <div id="pkLeftBar" class="h-full bg-violet-500 transition-all" style="width:56%"></div>
+            <div id="pkRightBar" class="h-full bg-amber-400 transition-all" style="width:44%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
+        <div id="roomChatBox" class="h-40 overflow-y-auto bg-[#0e081d] rounded-2xl p-3 border border-purple-500/20 space-y-1.5 text-xs"></div>
+
+        <div class="flex gap-2">
+          <input id="roomChatInput" type="text" placeholder="Mesaj yaz..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0e081d] border border-purple-500/30 text-xs text-white" />
+          <button id="sendChatBtn" class="px-3.5 py-2 rounded-xl purple-btn text-xs font-semibold shrink-0">Göndər</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="micToggleBtn" class="py-2 rounded-xl bg-purple-900 border border-purple-400/30 text-xs font-semibold text-white">🎙️ Mik: Açıq</button>
+          <button id="leaveSeatBtn" class="py-2 rounded-xl bg-rose-900/70 border border-rose-400/30 text-xs font-semibold text-rose-200">Yerdən Qalx</button>
+          <button id="openGiftBtn" class="py-2 rounded-xl gold-btn text-xs font-bold">🎁 Hədiyyə</button>
+        </div>
+        <div id="audios"></div>
+      </section>
+
+      <section id="view-agency" class="hidden space-y-3">
+        <div class="flex items-center justify-between bg-purple-950/70 p-3 rounded-2xl border border-amber-400/25">
+          <div><h2 class="text-sm font-bold text-amber-300">Hope Agentlik Paneli</h2><p class="text-[11px] text-purple-300">Dəvət Kodu: <strong class="text-white">HOPE77</strong></p></div>
+          <button id="openAddHostBtn" class="px-3 py-1.5 rounded-xl purple-btn text-xs font-semibold">+ Host</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-purple-950/60 p-2.5 rounded-2xl border border-amber-400/20 text-center"><div class="text-base font-extrabold text-white" id="kpiHosts">4</div><div class="text-[10px] text-purple-300">Aktiv Host</div></div>
+          <div class="bg-purple-950/60 p-2.5 rounded-2xl border border-amber-400/20 text-center"><div class="text-base font-extrabold text-amber-300" id="kpiHours">218s</div><div class="text-[10px] text-purple-300">Toplam Saat</div></div>
+          <div class="bg-purple-950/60 p-2.5 rounded-2xl border border-amber-400/20 text-center"><div class="text-base font-extrabold text-emerald-400" id="kpiComm">$40.0</div><div class="text-[10px] text-purple-300">Komissiya</div></div>
+        </div>
+        <div id="agencyHostList" class="space-y-2"></div>
+      </section>
+
+      <section id="view-wallet" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-purple-950/60 p-3 rounded-2xl border border-amber-400/20"><div class="text-[11px] text-purple-300">Coin Balansı</div><div class="text-lg font-extrabold text-amber-300" id="walletCoins">2,500</div></div>
+          <div class="bg-purple-950/60 p-3 rounded-2xl border border-emerald-400/25"><div class="text-[11px] text-purple-300">Qazanılan Bal</div><div class="text-lg font-extrabold text-emerald-400" id="walletBeans">52,400</div></div>
+        </div>
+        <div class="bg-gradient-to-r from-amber-500/20 to-purple-900/70 p-3 rounded-2xl border border-amber-400/40 flex items-center justify-between">
+          <div><div class="text-xs font-bold text-amber-300">👑 HOPE VIP Üzvlük</div><div class="text-[10px] text-purple-200">VIP otaqlar və qızıl nişan</div></div>
+          <button id="vipBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Al ($5)</button>
+        </div>
+        <h3 class="text-xs font-bold text-purple-100">Rəsmi Satıcıdan Coin Artır</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-coins="1000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">1,000 🪙</div><div class="text-[10px] text-purple-200">$1</div></button>
+          <button data-coins="5000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">5,000 🪙</div><div class="text-[10px] text-purple-200">$5</div></button>
+          <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10,000 🪙</div><div class="text-[10px] text-purple-200">$10</div></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 w-full max-w-md bg-[#140b29]/95 border-t border-amber-400/20 px-4 py-2 flex justify-around items-center z-30">
+      <button data-tab="rooms" class="nav-btn flex flex-col items-center text-amber-400"><span class="text-lg">🎙️</span><span class="text-[10px] font-semibold">Otaqlar</span></button>
+      <button data-tab="room" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🎧</span><span class="text-[10px] font-semibold">Canlı Otaq</span></button>
+      <button data-tab="agency" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🏢</span><span class="text-[10px] font-semibold">Agentlik</span></button>
+      <button data-tab="wallet" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💰</span><span class="text-[10px] font-semibold">Cüzdan</span></button>
+    </nav>
+
+    <div id="giftModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center p-3">
+      <div class="w-full max-w-md bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Hədiyyə Göndər</h3><button id="closeGiftBtn" class="text-purple-300 font-bold px-2">✕</button></div>
+        <div class="grid grid-cols-4 gap-2">
+          <button data-gift="Qızılgül" data-cost="100" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🌹</div><div class="text-[10px] font-bold mt-1">100 🪙</div></button>
+          <button data-gift="Ürək" data-cost="500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💖</div><div class="text-[10px] font-bold mt-1">500 🪙</div></button>
+          <button data-gift="Tac" data-cost="2000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">👑</div><div class="text-[10px] font-bold mt-1">2,000 🪙</div></button>
+          <button data-gift="Qəsr" data-cost="5000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏰</div><div class="text-[10px] font-bold mt-1">5,000 🪙</div></button>
+        </div>
+      </div>
     </div>
-    <div class="chat" id="chatBox"></div>
-    <div class="row">
-      <input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter') sendChat()" />
-      <button onclick="sendChat()">Göndər</button>
-    </div>
-    <div id="audios"></div>
   </div>
+
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
     const peers = {};
     let localStream = null, currentRoom = '', muted = false;
     const rtc = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+    const state = {
+      coins: 2500, beans: 52400, pkLeft: 1200, pkRight: 950,
+      rooms: [
+        { id: 'hope-global', title: 'Hope Global — Tanışlıq', cat: 'Söhbət' },
+        { id: 'baki-geceleri', title: 'Bakı Gecələri & Musiqi', cat: 'Musiqi' },
+        { id: 'pk-yarisi', title: 'PK Yarışı: Qızıl Kubok', cat: 'PK' }
+      ],
+      hosts: [
+        { name: 'Aysel K.', tier: 'Səviyyə 3', hours: 64, target: 60, beans: 142000, comm: 9 },
+        { name: 'Murad V.', tier: 'Səviyyə 2', hours: 48, target: 45, beans: 68000, comm: 3 },
+        { name: 'Nigar R.', tier: 'Səviyyə 4', hours: 82, target: 80, beans: 310000, comm: 27 },
+        { name: 'Kamran T.', tier: 'Səviyyə 1', hours: 24, target: 30, beans: 18500, comm: 1 }
+      ]
+    };
 
+    function showToast(msg) { const b = document.getElementById('toastBox'); document.getElementById('toastMsg').textContent = msg; b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 2400); }
+    function switchTab(tab) {
+      ['rooms', 'room', 'agency', 'wallet'].forEach(t => document.getElementById('view-' + t).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => { const a = b.dataset.tab === tab; b.classList.toggle('text-amber-400', a); b.classList.toggle('text-purple-300/70', !a); });
+      if (tab === 'rooms') renderRooms(); if (tab === 'agency') renderAgency(); if (tab === 'wallet') renderWallet();
+    }
+    function renderRooms() {
+      document.getElementById('roomsList').innerHTML = state.rooms.map(r => `
+        <div class="room-item bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer" data-id="${r.id}" data-title="${r.title}">
+          <div><span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-semibold">${r.cat}</span>
+          <div class="text-sm font-bold text-white mt-1">${r.title}</div></div>
+          <span class="px-3 py-1.5 rounded-xl purple-btn text-xs font-semibold">Qoşul</span>
+        </div>`).join('');
+      document.querySelectorAll('.room-item').forEach(el => el.addEventListener('click', () => joinVoiceRoom(el.dataset.id, el.dataset.title)));
+    }
+    async function joinVoiceRoom(roomId, title) {
+      currentRoom = roomId; document.getElementById('activeRoomTitle').textContent = title || roomId;
+      const userName = document.getElementById('myNameInput').value.trim() || 'Qonaq';
+      try { if (!localStream) localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { showToast('Mikrofon icazəsi verilmədi'); }
+      socket.emit('join-room', { roomId, userName }); switchTab('room');
+      addLog('Sistem', `"${title}" otağına qoşuldunuz. Danışmaq üçün boş yerə toxunun.`);
+    }
     function renderSeats(seats) {
       const g = document.getElementById('seatsGrid');
-      g.innerHTML = '';
-      seats.forEach((s, i) => {
-        const d = document.createElement('div');
-        d.className = 'seat' + (s ? ' occupied' : '');
-        d.onclick = () => { if (!s && currentRoom) socket.emit('take-seat', { roomId: currentRoom, seatIndex: i }); };
-        d.innerHTML = `<div class="avatar">${s ? (s.muted ? '🔇' : '🎙️') : '+'}</div><div class="name">${s ? s.name : 'Boş yer'}</div>`;
-        g.appendChild(d);
-      });
+      g.innerHTML = seats.map((s, i) => `
+        <div data-idx="${i}" class="seat-btn bg-purple-950/70 border ${s ? 'border-amber-400 speaking-ring' : 'border-dashed border-purple-400/35'} rounded-2xl p-2 text-center cursor-pointer">
+          <div class="text-lg">${s ? (s.muted ? '🔇' : '🎙️') : '+'}</div>
+          <div class="text-[10px] text-white truncate mt-1">${s ? s.name : 'Yer #' + (i + 1)}</div>
+        </div>`).join('');
+      g.querySelectorAll('.seat-btn').forEach(b => b.addEventListener('click', () => { if (currentRoom) socket.emit('take-seat', { roomId: currentRoom, seatIndex: Number(b.dataset.idx) }); }));
     }
-
-    async function joinRoom() {
-      const userName = document.getElementById('nameInput').value.trim();
-      currentRoom = document.getElementById('roomInput').value.trim();
-      if (!currentRoom) return;
-      if (!localStream) localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      ['muteBtn', 'leaveBtn', 'giftBtn'].forEach(id => document.getElementById(id).disabled = false);
-      socket.emit('join-room', { roomId: currentRoom, userName });
-      addLog('Sistem', `"${currentRoom}" otağına qoşuldunuz.`);
-    }
-
     function createPC(id) {
       const pc = new RTCPeerConnection(rtc);
-      localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
-      pc.ontrack = (e) => {
-        let a = document.getElementById('a-' + id);
-        if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); }
-        a.srcObject = e.streams[0];
-      };
+      if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      pc.ontrack = (e) => { let a = document.getElementById('a-' + id); if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); } a.srcObject = e.streams[0]; };
       pc.onicecandidate = (e) => { if (e.candidate) socket.emit('ice-candidate', { targetId: id, candidate: e.candidate }); };
-      peers[id] = pc;
-      return pc;
+      peers[id] = pc; return pc;
     }
-
     socket.on('room-state', ({ seats }) => renderSeats(seats));
     socket.on('seats-updated', renderSeats);
-    socket.on('user-joined', async ({ peerId, name }) => {
-      addLog('Sistem', `${name} qoşuldu.`);
-      const pc = createPC(peerId);
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      socket.emit('offer', { targetId: peerId, offer });
-    });
-    socket.on('offer', async ({ senderId, offer }) => {
-      const pc = createPC(senderId);
-      await pc.setRemoteDescription(new RTCSessionDescription(offer));
-      const answer = await pc.createAnswer();
-      await pc.setLocalDescription(answer);
-      socket.emit('answer', { targetId: senderId, answer });
-    });
+    socket.on('user-joined', async ({ peerId, name }) => { addLog('Sistem', `${name} otağa qoşuldu.`); const pc = createPC(peerId); const o = await pc.createOffer(); await pc.setLocalDescription(o); socket.emit('offer', { targetId: peerId, offer: o }); });
+    socket.on('offer', async ({ senderId, offer }) => { const pc = createPC(senderId); await pc.setRemoteDescription(new RTCSessionDescription(offer)); const a = await pc.createAnswer(); await pc.setLocalDescription(a); socket.emit('answer', { targetId: senderId, answer: a }); });
     socket.on('answer', async ({ senderId, answer }) => { if (peers[senderId]) await peers[senderId].setRemoteDescription(new RTCSessionDescription(answer)); });
     socket.on('ice-candidate', async ({ senderId, candidate }) => { if (peers[senderId]) await peers[senderId].addIceCandidate(new RTCIceCandidate(candidate)); });
     socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); });
     socket.on('chat-message', ({ sender, text }) => addLog(sender, text));
-    socket.on('gift-received', ({ sender, giftName, coins }) => addLog('🎁', `${sender} ${giftName} (${coins} Coin) göndərdi!`, true));
+    socket.on('gift-received', ({ sender, giftName, coins }) => { state.pkLeft += coins; updatePkBar(); addLog('🎁', `${sender} ${giftName} (${coins} Coin) göndərdi!`, true); });
+    function updatePkBar() { const t = Math.max(1, state.pkLeft + state.pkRight); const p = Math.round((state.pkLeft / t) * 100); document.getElementById('pkLeftScore').textContent = state.pkLeft.toLocaleString(); document.getElementById('pkRightScore').textContent = state.pkRight.toLocaleString(); document.getElementById('pkLeftBar').style.width = p + '%'; document.getElementById('pkRightBar').style.width = (100 - p) + '%'; }
+    function addLog(s, t, g = false) { const b = document.getElementById('roomChatBox'); const d = document.createElement('div'); if (g) d.className = 'px-2 py-1 rounded bg-amber-500/20 text-amber-200 font-bold'; d.textContent = `${s}: ${t}`; b.appendChild(d); b.scrollTop = b.scrollHeight; }
+    function renderAgency() {
+      document.getElementById('kpiHosts').textContent = state.hosts.length; document.getElementById('kpiHours').textContent = state.hosts.reduce((a, h) => a + h.hours, 0) + 's'; document.getElementById('kpiComm').textContent = '$' + state.hosts.reduce((a, h) => a + h.comm, 0).toFixed(1);
+      document.getElementById('agencyHostList').innerHTML = state.hosts.map(h => `<div class="bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3 flex justify-between items-center"><div><div class="text-xs font-bold text-white">${h.name}</div><div class="text-[10px] text-purple-300">${h.tier} • ${h.beans.toLocaleString()} Bal</div></div><div class="text-right"><div class="text-xs font-bold text-amber-300">+$${h.comm}</div><div class="text-[10px] text-purple-300">${h.hours}/${h.target}s</div></div></div>`).join('');
+    }
+    function renderWallet() { document.getElementById('headerCoins').textContent = state.coins.toLocaleString(); document.getElementById('walletCoins').textContent = state.coins.toLocaleString(); document.getElementById('walletBeans').textContent = state.beans.toLocaleString(); }
 
-    function toggleMic() { muted = !muted; localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('muteBtn').innerText = muted ? 'Mik: Bağlı' : 'Mik: Açıq'; socket.emit('toggle-mute', { roomId: currentRoom, muted }); }
-    function leaveSeat() { socket.emit('leave-seat', { roomId: currentRoom }); }
-    function sendChat() { const i = document.getElementById('chatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } }
-    function sendGift() { if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: 'Qızılgül', coins: 100 }); }
-    function addLog(s, t, g = false) { const b = document.getElementById('chatBox'); const d = document.createElement('div'); if (g) d.className = 'gift'; d.innerText = `${s}: ${t}`; b.appendChild(d); b.scrollTop = b.scrollHeight; }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('coinBadgeBtn').addEventListener('click', () => switchTab('wallet'));
+    document.getElementById('leaveRoomBtn').addEventListener('click', () => switchTab('rooms'));
+    document.getElementById('openCreateRoomBtn').addEventListener('click', () => joinVoiceRoom('otaq-' + Date.now().toString().slice(-3), 'Yeni Səsli Otaq'));
+    document.getElementById('openAddHostBtn').addEventListener('click', () => { state.hosts.unshift({ name: 'Yeni Host', tier: 'Səviyyə 1', hours: 0, target: 30, beans: 0, comm: 0 }); renderAgency(); showToast('Yeni host əlavə edildi'); });
+    document.getElementById('micToggleBtn').addEventListener('click', () => { muted = !muted; if (localStream) localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq'; if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted }); });
+    document.getElementById('leaveSeatBtn').addEventListener('click', () => { if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom }); });
+    document.getElementById('sendChatBtn').addEventListener('click', () => { const i = document.getElementById('roomChatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } });
+    document.getElementById('openGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.remove('hidden'));
+    document.getElementById('closeGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.add('hidden'));
+    document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', () => { const cost = Number(b.dataset.cost); if (state.coins < cost) { showToast('Coin çatmır!'); return; } state.coins -= cost; renderWallet(); if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: b.dataset.gift, coins: cost }); document.getElementById('giftModal').classList.add('hidden'); }));
+    document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { state.coins += Number(b.dataset.coins); renderWallet(); showToast('Coin əlavə edildi!'); }));
+    document.getElementById('vipBtn').addEventListener('click', () => showToast('HOPE VIP sorğusu göndərildi!'));
+
+    renderRooms();
     renderSeats(Array(8).fill(null));
   </script>
 </body>
