@@ -67,3 +67,5 @@ io.on('connection', (socket) => {
 });
 
 server.listen(process.env.PORT || 3000, () => console.log('Hope server is running'));
+app.use(express.static('Public'));
+app.use(express.static('Genel'));
