@@ -26,6 +26,8 @@
       pointer-events: none;
       animation: hopeBurst 2.2s ease-out forwards;
     }
+    .privacy-active { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .privacy-blur { filter: blur(16px); }
   </style>
 </head>
 <body class="flex justify-center p-0 sm:p-4">
@@ -100,33 +102,31 @@
         </button>
       </section>
 
-      <section id="view-room" class="hidden space-y-2.5 rounded-3xl p-2.5 bg-gradient-to-b from-[#0c102b] via-[#131130] to-[#0b081c] border border-indigo-400/20">
-        <div class="flex items-center justify-between gap-2 px-1">
-          <div class="flex items-center gap-2 min-w-0 bg-white/10 rounded-full pr-3 pl-1 py-1">
+      <section id="view-room" class="hidden flex flex-col min-h-full space-y-2.5 p-3 bg-gradient-to-b from-[#0c102b] via-[#131130] to-[#0b081c] relative">
+        <div id="liveVideoBox" class="hidden fixed inset-0 z-0 bg-black">
+          <div id="videoGrid" class="w-full h-full">
+            <video id="localVideo" autoplay muted playsinline class="w-full h-full object-cover bg-black transition duration-300" style="filter: brightness(1.06) contrast(1.04) saturate(1.1);"></video>
+          </div>
+          <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/65 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"></div>
+        </div>
+        <div class="relative z-10 flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2 min-w-0 bg-black/45 backdrop-blur-sm rounded-full pr-3 pl-1 py-1">
             <div id="roomHostAvatar" class="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-amber-400 to-purple-700 flex items-center justify-center text-xs font-extrabold text-[#140b29] shrink-0">H</div>
             <div class="min-w-0">
               <h2 id="activeRoomTitle" class="text-xs font-bold text-white truncate leading-tight">hope-global</h2>
               <p id="activeRoomMode" class="text-[9px] text-emerald-300 truncate">● Canlı Səs</p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="roomFollowBtn" class="hidden px-2 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">+ Takib</button>
-            <span class="px-2 py-1 rounded-full bg-white/10 text-[10px] text-white font-bold">👥 1</span>
-            <button id="leaveRoomBtn" class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">✕</button>
-          </div>
-        </div>
-        <div id="liveVideoBox" class="hidden relative rounded-2xl overflow-hidden border border-rose-400/40 bg-black shadow-2xl">
-          <div class="absolute top-2 left-2 z-10 flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-rose-600/90 text-white text-[10px] font-extrabold animate-pulse">🔴 CANLI</span>
-            <span class="px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold">✨ HD</span>
-          </div>
-          <div class="absolute top-2 right-2 z-10 flex items-center gap-1">
-            <button id="beautyBtn" class="px-2 py-1 rounded-full bg-black/60 border border-amber-300/40 text-[10px] font-bold text-amber-200">✨ Filtr</button>
-            <button id="switchCamBtn" class="px-2 py-1 rounded-full bg-black/60 border border-white/25 text-[10px] font-bold text-white">🔄 Çevir</button>
-            <button id="camToggleBtn" class="px-2 py-1 rounded-full bg-black/60 border border-white/25 text-[10px] font-bold text-white">📷</button>
-          </div>
-          <div id="videoGrid" class="w-full">
-            <video id="localVideo" autoplay muted playsinline class="w-full h-60 object-cover bg-black transition duration-300" style="filter: brightness(1.06) contrast(1.04) saturate(1.1);"></video>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="roomFollowBtn" class="hidden px-2 py-1 rounded-full bg-amber-400/25 border border-amber-400/40 text-amber-300 text-[10px] font-bold">+ Takib</button>
+            <div id="videoToolsBar" class="hidden flex items-center gap-1">
+              <button id="beautyBtn" class="px-2 py-1 rounded-full bg-black/55 border border-amber-300/40 text-[10px] font-bold text-amber-200">✨</button>
+              <button id="switchCamBtn" class="px-2 py-1 rounded-full bg-black/55 border border-white/25 text-[10px] font-bold text-white">🔄</button>
+              <button id="camToggleBtn" class="px-2 py-1 rounded-full bg-black/55 border border-white/25 text-[10px] font-bold text-white">📷</button>
+            </div>
+            <span class="px-2 py-1 rounded-full bg-black/45 text-[10px] text-white font-bold">👥 1</span>
+            <button id="leaveRoomBtn" class="w-7 h-7 rounded-full bg-black/55 text-white text-xs font-bold flex items-center justify-center">✕</button>
           </div>
         </div>
         <div id="pkBox" class="bg-[#181a30]/90 p-2.5 rounded-2xl border border-amber-400/25 space-y-1.5">
@@ -140,8 +140,11 @@
             <div id="pkRightBar" class="h-full bg-amber-400 transition-all" style="width:44%"></div>
           </div>
         </div>
+        <div id="privacyWatermark" class="hidden pointer-events-none fixed inset-0 z-40 flex items-center justify-center opacity-15 text-amber-200 text-2xl font-extrabold rotate-[-24deg]"></div>
+        <div id="micRequestsBox" class="hidden relative z-10 space-y-1"></div>
         <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
-        <div id="roomChatBox" class="h-28 overflow-y-auto bg-black/25 rounded-2xl p-2 border border-white/10 space-y-1.5 text-xs"></div>
+        <div class="relative z-10 mt-auto space-y-2">
+        <div id="roomChatBox" class="h-32 overflow-y-auto bg-black/30 rounded-2xl p-2 border border-white/10 space-y-1.5 text-xs"></div>
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
@@ -163,6 +166,7 @@
           <button id="openRoomMenuBtn" class="py-2 rounded-xl purple-btn border border-amber-400/40 text-[11px] font-bold">☰ Oyunlar</button>
         </div>
         <div id="audios"></div>
+        </div>
       </section>
 
       <section id="view-agency" class="hidden space-y-3">
@@ -400,7 +404,16 @@
           <button id="rmMuteBtn" class="bg-purple-950/80 border border-white/10 rounded-2xl p-2 space-y-1"><div class="text-lg">🔇</div><div class="text-[10px] text-purple-200">Səs Bağla</div></button>
           <button id="rmResetKarizmaBtn" class="bg-purple-950/80 border border-white/10 rounded-2xl p-2 space-y-1"><div class="text-lg">🤍</div><div class="text-[10px] text-purple-200">Karizma Sıfırla</div></button>
           <button id="rmLockSeatsBtn" class="bg-purple-950/80 border border-white/10 rounded-2xl p-2 space-y-1"><div class="text-lg">🔒</div><div class="text-[10px] text-purple-200">Yer Kilidi</div></button>
+          <button id="rmMicReqBtn" class="bg-purple-950/80 border border-amber-400/25 rounded-2xl p-2 space-y-1"><div class="text-lg">✋</div><div class="text-[10px] text-amber-200">Mik İcazəsi</div></button>
+          <button id="rmModBtn" class="bg-purple-950/80 border border-sky-400/25 rounded-2xl p-2 space-y-1"><div class="text-lg">🛡️</div><div class="text-[10px] text-sky-200">Moderator</div></button>
+          <button id="rmPrivacyBtn" class="bg-purple-950/80 border border-rose-400/25 rounded-2xl p-2 space-y-1"><div class="text-lg">🔐</div><div class="text-[10px] text-rose-200">Məxfilik</div></button>
           <button id="rmShareBtn" class="bg-purple-950/80 border border-white/10 rounded-2xl p-2 space-y-1"><div class="text-lg">↗️</div><div class="text-[10px] text-purple-200">Paylaş</div></button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-setseats="2" class="rm-seats-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-[11px] font-bold">🪑 2 Yer</button>
+          <button data-setseats="4" class="rm-seats-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-[11px] font-bold">🪑 4 Yer</button>
+          <button data-setseats="6" class="rm-seats-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-[11px] font-bold">🪑 6 Yer</button>
+          <button data-setseats="12" class="rm-seats-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-[11px] font-bold">🪑 12 Yer</button>
         </div>
 
         <div class="text-xs font-bold text-purple-200">Otaq Özəllikləri</div>
@@ -482,6 +495,12 @@
           <option value="Musiqi">🎵 Musiqi Otağı</option>
           <option value="PK">⚔️ PK Yarışı</option>
         </select>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-seats="2" class="cr-seat-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">2 Yer</button>
+          <button type="button" data-seats="4" class="cr-seat-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">4 Yer</button>
+          <button type="button" data-seats="6" class="cr-seat-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">6 Yer</button>
+          <button type="button" data-seats="12" class="cr-seat-btn py-1.5 rounded-xl gold-btn text-xs font-bold">12 Yer</button>
+        </div>
         <button id="confirmCreateRoomBtn" class="w-full py-2.5 rounded-xl gold-btn text-xs font-bold">Yayını Başlat</button>
       </div>
     </div>
@@ -716,6 +735,11 @@
 
     function switchTab(tab) {
       ['rooms', 'room', 'messages', 'agency', 'wallet'].forEach(t => document.getElementById('view-' + t).classList.toggle('hidden', t !== tab));
+      const inRoom = (tab === 'room');
+      document.querySelector('header').classList.toggle('hidden', inRoom);
+      document.querySelector('nav').classList.toggle('hidden', inRoom);
+      document.querySelector('main').classList.toggle('p-0', inRoom);
+      document.querySelector('main').classList.toggle('p-3', !inRoom);
       document.querySelectorAll('.nav-btn').forEach(b => {
         const active = b.dataset.tab === tab;
         b.classList.toggle('text-amber-400', active);
@@ -880,6 +904,12 @@
       const rhAv = document.getElementById('roomHostAvatar'); if (state.user && state.user.avatar_url) rhAv.innerHTML = `<img src="${state.user.avatar_url}" class="w-full h-full object-cover" />`; else rhAv.textContent = (host || title || 'H').charAt(0).toUpperCase();
       document.getElementById('activeRoomMode').textContent = currentRoomIsVideo ? '🔴 Canlı Video & Səs Yayını' : '● Canlı WebRTC Səs Bağlantısı';
       document.getElementById('liveVideoBox').classList.toggle('hidden', !currentRoomIsVideo);
+      document.getElementById('videoToolsBar').classList.toggle('hidden', !currentRoomIsVideo);
+      document.getElementById('seatsGrid').classList.toggle('hidden', currentRoomIsVideo);
+      document.getElementById('pkBox').classList.toggle('hidden', currentRoomIsVideo);
+      const vr = document.getElementById('view-room');
+      if (currentRoomIsVideo) { vr.classList.add('min-h-full', 'bg-transparent', 'border-0'); }
+      else { vr.classList.remove('min-h-full', 'bg-transparent', 'border-0'); }
       updateFollowBtn(document.getElementById('roomFollowBtn'), host);
       const userName = state.user ? state.user.username : 'Qonaq';
       try {
@@ -900,10 +930,17 @@
       }
     }
 
-    let roomSeats = Array(8).fill(null), seatsLocked = false;
+    let seatCount = 12, roomSeats = Array(12).fill(null), seatsLocked = false;
+    function setSeatCount(n) {
+      seatCount = n;
+      const next = Array(n).fill(null);
+      for (let i = 0; i < Math.min(n, roomSeats.length); i++) next[i] = roomSeats[i];
+      renderSeats(next);
+    }
     function renderSeats(seats) {
-      roomSeats = Array.isArray(seats) ? seats : Array(8).fill(null);
+      roomSeats = Array.isArray(seats) ? seats : Array(seatCount).fill(null);
       const g = document.getElementById('seatsGrid');
+      g.className = 'grid gap-2 ' + (roomSeats.length <= 2 ? 'grid-cols-2' : (roomSeats.length === 4 ? 'grid-cols-2' : (roomSeats.length === 6 ? 'grid-cols-3' : 'grid-cols-4')));
       g.innerHTML = roomSeats.map((s, i) => {
         const av = s && s.avatar ? `<img src="${s.avatar}" class="w-full h-full object-cover" />` : (s ? (s.muted ? '🔇' : s.name.charAt(0).toUpperCase()) : (seatsLocked ? '🔒' : '🛋️'));
         return `
@@ -920,8 +957,21 @@
         const idx = Number(b.dataset.idx);
         const myName = state.user ? state.user.username : 'Qonaq';
         if (!currentRoom) currentRoom = 'hope-global';
-        if (!roomSeats[idx] && seatsLocked) { showToast('🔒 Bu oturacaq kilidlidir!'); return; }
-        if (roomSeats[idx] && roomSeats[idx].name !== myName) { showToast('Bu yer artıq doludur!'); return; }
+        const isModOrHost = isRoomMod(myName);
+        if (roomSeats[idx] && roomSeats[idx].name !== myName) {
+          if (isModOrHost) {
+            if (confirm(`${roomSeats[idx].name} yerdən endirilsin?`)) {
+              roomSeats[idx] = null; renderSeats(roomSeats); showToast('🛡️ Moderator tərəfindən yerdən endirildi');
+            }
+          } else { showToast('Bu yer artıq doludur!'); }
+          return;
+        }
+        if (!roomSeats[idx] && seatsLocked && !isModOrHost) { showToast('🔒 Bu oturacaq kilidlidir!'); return; }
+        if (!roomSeats[idx] && micApprovalMode && !isModOrHost) {
+          addMicRequest(myName, idx);
+          showToast('✋ Mikrofon icazəsi istəyi göndərildi!');
+          return;
+        }
         roomSeats = roomSeats.map(s => (s && s.name === myName) ? null : s);
         roomSeats[idx] = { name: myName, muted, karizma: 0, avatar: (state.user && state.user.avatar_url) ? state.user.avatar_url : '' };
         renderSeats(roomSeats);
@@ -937,7 +987,7 @@
         if (stream && stream.getVideoTracks().length > 0) {
           document.getElementById('liveVideoBox').classList.remove('hidden');
           let v = document.getElementById('v-' + id);
-          if (!v) { v = document.createElement('video'); v.id = 'v-' + id; v.autoplay = true; v.playsInline = true; v.className = 'w-full h-56 object-cover rounded-xl bg-black border border-amber-300/35 mt-1.5'; document.getElementById('videoGrid').appendChild(v); }
+          if (!v) { v = document.createElement('video'); v.id = 'v-' + id; v.autoplay = true; v.playsInline = true; v.className = 'fixed inset-0 w-full h-full object-cover bg-black z-0'; document.getElementById('videoGrid').appendChild(v); }
           v.srcObject = stream;
         } else {
           let a = document.getElementById('a-' + id);
@@ -1048,12 +1098,25 @@
       renderRooms();
     }));
     document.getElementById('coinBadgeBtn').addEventListener('click', () => switchTab('wallet'));
-    document.getElementById('leaveRoomBtn').addEventListener('click', () => switchTab('rooms'));
+    document.getElementById('leaveRoomBtn').addEventListener('click', () => { document.getElementById('liveVideoBox').classList.add('hidden'); switchTab('rooms'); });
     document.getElementById('openCreateRoomBtn').addEventListener('click', () => {
       document.getElementById('newRoomTitle').value = (state.user ? state.user.username : 'Hope') + ' Otağı';
       document.getElementById('createRoomModal').classList.remove('hidden');
     });
     document.getElementById('closeRoomModalBtn').addEventListener('click', () => document.getElementById('createRoomModal').classList.add('hidden'));
+    document.querySelectorAll('.cr-seat-btn').forEach(b => b.addEventListener('click', () => {
+      seatCount = Number(b.dataset.seats);
+      document.querySelectorAll('.cr-seat-btn').forEach(x => {
+        x.className = x === b ? 'cr-seat-btn py-1.5 rounded-xl gold-btn text-xs font-bold' : 'cr-seat-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold';
+      });
+      setSeatCount(seatCount);
+    }));
+    document.querySelectorAll('.rm-seats-btn').forEach(b => b.addEventListener('click', () => {
+      const n = Number(b.dataset.setseats);
+      setSeatCount(n);
+      showToast('🪑 Oturacaq sayı: ' + n);
+      closeRoomMenu();
+    }));
     document.getElementById('confirmCreateRoomBtn').addEventListener('click', async () => {
       const title = document.getElementById('newRoomTitle').value.trim();
       const cat = document.getElementById('newRoomCat').value;
@@ -1214,7 +1277,74 @@
       state.user.vip_level = level;
       localStorage.setItem('hope_user', JSON.stringify(state.user));
       renderWallet();
-      updateAuthUI();
+      let micApprovalMode = false, privacyMode = false, roomMods = new Set(), pendingMicReqs = [];
+    function isRoomMod(name) {
+      if (!name) return false;
+      if (isAdminUser()) return true;
+      if (currentRoomHost && currentRoomHost.toLowerCase() === name.toLowerCase()) return true;
+      return roomMods.has(name.toLowerCase());
+    }
+    function addMicRequest(name, idx) {
+      if (pendingMicReqs.some(r => r.name === name)) return;
+      pendingMicReqs.push({ name, idx });
+      renderMicRequests();
+    }
+    function renderMicRequests() {
+      const box = document.getElementById('micRequestsBox');
+      if (!pendingMicReqs.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = pendingMicReqs.map((r, i) => `
+        <div class="bg-[#181a30]/95 border border-amber-400/40 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px]">
+          <span>✋ <strong>${r.name}</strong> mik istəyir (#${r.idx + 1})</span>
+          <div class="flex gap-1">
+            <button onclick="approveMicReq(${i}, true)" class="px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">✓</button>
+            <button onclick="approveMicReq(${i}, false)" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    window.approveMicReq = (i, ok) => {
+      const req = pendingMicReqs.splice(i, 1)[0];
+      renderMicRequests();
+      if (ok && req) {
+        roomSeats = roomSeats.map(s => (s && s.name === req.name) ? null : s);
+        roomSeats[req.idx] = { name: req.name, muted: false, karizma: 0, avatar: '' };
+        renderSeats(roomSeats);
+        addLog('🛡️', `${req.name} mikrofona qəbul edildi`, true);
+      }
+    };
+
+    document.getElementById('rmMicReqBtn').addEventListener('click', () => {
+      micApprovalMode = !micApprovalMode;
+      showToast(micApprovalMode ? '✋ Mik icazəsi rejimi: AÇIQ' : '✋ Mik icazəsi: Hamı otura bilər');
+      addLog('🛡️', micApprovalMode ? 'Mikrofon üçün icazə rejimi açıldı.' : 'Mikrofon icazəsiz açıldı.', true);
+      closeRoomMenu();
+    });
+    document.getElementById('rmModBtn').addEventListener('click', () => {
+      const mName = prompt('Moderator təyin etmək üçün istifadəçi adı yazın:');
+      if (mName && mName.trim()) {
+        roomMods.add(mName.trim().toLowerCase());
+        addLog('🛡️', `${mName.trim()} otaq moderatoru təyin edildi!`, true);
+        showToast('🛡️ ' + mName.trim() + ' moderator oldu!');
+      }
+      closeRoomMenu();
+    });
+    document.getElementById('rmPrivacyBtn').addEventListener('click', () => {
+      privacyMode = !privacyMode;
+      const vr = document.getElementById('view-room');
+      const wm = document.getElementById('privacyWatermark');
+      vr.classList.toggle('privacy-active', privacyMode);
+      wm.classList.toggle('hidden', !privacyMode);
+      wm.textContent = state.user ? `HOPE • ID:${state.user.id} • MƏXFİ` : 'HOPE • MƏXFİ OTAQ';
+      addLog('🔐', privacyMode ? 'Məxfilik qoruması aktiv edildi (ekran görüntüsü qadağandır).' : 'Məxfilik qoruması söndürüldü.', true);
+      showToast(privacyMode ? '🔐 Məxfilik Qoruması Aktivdir' : '🔓 Məxfilik söndürüldü');
+      closeRoomMenu();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (privacyMode) document.getElementById('view-room').classList.toggle('privacy-blur', document.hidden);
+    });
+
+    updateAuthUI();
       await syncCoins();
       try { await sbFetch('/hope_users?id=eq.' + state.user.id, 'PATCH', { vip_level: level }); } catch (e) {}
       document.getElementById('vipModal').classList.add('hidden');
