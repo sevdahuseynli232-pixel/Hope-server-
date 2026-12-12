@@ -1,3 +1,4 @@
+
 {
   "id": "/",
   "name": "Hope — Canlı Səsli Platforma",
@@ -10,17 +11,16 @@
   "theme_color": "#160d2b",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/1797046475993.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/1797046478993.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
   ]
 }
-
