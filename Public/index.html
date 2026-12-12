@@ -219,12 +219,12 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 
     const SB_URL = 'https://mjmvrmqlikynptyriahi.supabase.co/rest/v1';
-    const SB_KEY = 'sb_publishable_CgBKRH_-s5rgo7y7PbwQEw_UtV-7vbU';
+    const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qbXZybXFsaWt5bnB0eXJpYWhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzI0OTgsImV4cCI6MjExMjYwODQ5OH0.prY29SF_RNk2u0RBO146RCEyjhHOgGO9lyk_FqVnYIk';
 
     async function sbFetch(path, method = 'GET', body = null) {
       const res = await fetch(SB_URL + path, {
         method,
-        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
         body: body ? JSON.stringify(body) : null
       });
       if (!res.ok) throw new Error(await res.text());
