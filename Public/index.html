@@ -105,7 +105,7 @@
       <section id="view-room" class="hidden flex flex-col min-h-full space-y-2.5 p-3 bg-gradient-to-b from-[#0c102b] via-[#131130] to-[#0b081c] relative">
         <div id="liveVideoBox" class="hidden fixed inset-0 z-0 bg-black">
           <div id="videoGrid" class="w-full h-full">
-            <video id="localVideo" autoplay muted playsinline class="w-full h-full object-cover bg-black transition duration-300" style="filter: brightness(1.06) contrast(1.04) saturate(1.1);"></video>
+            <video id="localVideo" autoplay muted playsinline class="w-full h-full object-cover bg-black transition duration-200" style="transform: scaleX(-1); filter: contrast(1.06) saturate(1.08) brightness(1.03);"></video>
           </div>
           <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/65 to-transparent pointer-events-none"></div>
           <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"></div>
@@ -144,7 +144,7 @@
         <div id="micRequestsBox" class="hidden relative z-10 space-y-1"></div>
         <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
         <div class="relative z-10 mt-auto space-y-2">
-        <div id="roomChatBox" class="h-32 overflow-y-auto bg-black/30 rounded-2xl p-2 border border-white/10 space-y-1.5 text-xs"></div>
+        <div id="roomChatBox" class="h-28 overflow-y-auto bg-black/20 backdrop-blur-[2px] rounded-2xl p-2 border border-white/10 space-y-1 text-xs"></div>
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
@@ -648,8 +648,8 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    if ('caches' in window && localStorage.getItem('hope_ver') !== 'v12') {
-      localStorage.setItem('hope_ver', 'v12');
+    if ('caches' in window && localStorage.getItem('hope_ver') !== 'v13') {
+      localStorage.setItem('hope_ver', 'v13');
       caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload(true));
     }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
@@ -905,17 +905,35 @@
       document.getElementById('activeRoomMode').textContent = currentRoomIsVideo ? '🔴 Canlı Video & Səs Yayını' : '● Canlı WebRTC Səs Bağlantısı';
       document.getElementById('liveVideoBox').classList.toggle('hidden', !currentRoomIsVideo);
       document.getElementById('videoToolsBar').classList.toggle('hidden', !currentRoomIsVideo);
-      document.getElementById('seatsGrid').classList.toggle('hidden', currentRoomIsVideo);
+      document.getElementById('seatsGrid').classList.remove('hidden');
       document.getElementById('pkBox').classList.toggle('hidden', currentRoomIsVideo);
       const vr = document.getElementById('view-room');
       if (currentRoomIsVideo) { vr.classList.add('min-h-full', 'bg-transparent', 'border-0'); }
       else { vr.classList.remove('min-h-full', 'bg-transparent', 'border-0'); }
+      renderSeats(roomSeats);
       updateFollowBtn(document.getElementById('roomFollowBtn'), host);
       const userName = state.user ? state.user.username : 'Qonaq';
+      const audioCfg = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+      async function getBestCameraStream(facing) {
+        const tries = [
+          { audio: audioCfg, video: { facingMode: facing, width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 }, frameRate: { ideal: 30, min: 24 } } },
+          { audio: audioCfg, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } },
+          { audio: true, video: { facingMode: facing } }
+        ];
+        for (const c of tries) {
+          try { return await navigator.mediaDevices.getUserMedia(c); } catch (err) {}
+        }
+        throw new Error('cam_fail');
+      }
+      window._getBestCameraStream = getBestCameraStream;
       try {
         if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
-        localStream = await navigator.mediaDevices.getUserMedia(currentRoomIsVideo ? { audio: true, video: { facingMode: 'user' } } : { audio: true });
-        if (currentRoomIsVideo) document.getElementById('localVideo').srcObject = localStream;
+        localStream = currentRoomIsVideo ? await getBestCameraStream(camFacing || 'user') : await navigator.mediaDevices.getUserMedia({ audio: audioCfg });
+        if (currentRoomIsVideo) {
+          const lv = document.getElementById('localVideo');
+          lv.srcObject = localStream;
+          lv.style.transform = (camFacing === 'environment') ? 'none' : 'scaleX(-1)';
+        }
       } catch (e) {
         try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); showToast('Kamera açılmadı, yalnız səs aktivdir'); }
         catch (e2) { showToast('Mikrofon icazəsi verilmədi'); }
@@ -940,12 +958,28 @@
     function renderSeats(seats) {
       roomSeats = Array.isArray(seats) ? seats : Array(seatCount).fill(null);
       const g = document.getElementById('seatsGrid');
-      g.className = 'grid gap-2 ' + (roomSeats.length <= 2 ? 'grid-cols-2' : (roomSeats.length === 4 ? 'grid-cols-2' : (roomSeats.length === 6 ? 'grid-cols-3' : 'grid-cols-4')));
+      if (currentRoomIsVideo) {
+        g.className = roomSeats.length > 6
+          ? 'fixed right-2 top-16 z-20 grid grid-cols-2 gap-1.5 max-h-[46vh] overflow-y-auto pr-0.5'
+          : 'fixed right-2 top-16 z-20 flex flex-col gap-1.5 max-h-[48vh] overflow-y-auto pr-0.5';
+      } else {
+        g.className = 'grid gap-2 ' + (roomSeats.length <= 2 ? 'grid-cols-2' : (roomSeats.length === 4 ? 'grid-cols-2' : (roomSeats.length === 6 ? 'grid-cols-3' : 'grid-cols-4')));
+      }
       g.innerHTML = roomSeats.map((s, i) => {
         const av = s && s.avatar ? `<img src="${s.avatar}" class="w-full h-full object-cover" />` : (s ? (s.muted ? '🔇' : s.name.charAt(0).toUpperCase()) : (seatsLocked ? '🔒' : '🛋️'));
+        if (currentRoomIsVideo) {
+          return `
+          <div data-idx="${i}" class="seat-btn flex flex-col items-center cursor-pointer">
+            <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-xs font-extrabold relative backdrop-blur-sm ${s ? 'bg-gradient-to-br from-amber-400 to-purple-700 text-white border-2 border-amber-300 speaking-ring' : 'bg-black/35 text-white/75 border border-white/25'}">
+              ${av}
+              ${s && s.muted ? '<span class="absolute bottom-0 right-0 bg-rose-600 text-[8px] rounded-full px-0.5">🔇</span>' : ''}
+            </div>
+            <div class="px-1.5 rounded-full bg-black/45 text-[8px] ${s ? 'text-amber-200 font-bold' : 'text-white/80'} truncate max-w-[46px] mt-0.5">${s ? s.name : (seatsLocked ? '🔒' : '#' + (i + 1))}</div>
+          </div>`;
+        }
         return `
         <div data-idx="${i}" class="seat-btn flex flex-col items-center cursor-pointer py-1">
-          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full overflow-hidden flex items-center justify-center text-base font-extrabold relative ${s ? 'bg-gradient-to-br from-amber-400 to-purple-700 text-white border-2 border-amber-300 speaking-ring' : 'bg-white/10 text-white/60 border border-white/15'}">
+          <div class="w-[52px] h-[52px] rounded-full overflow-hidden flex items-center justify-center text-base font-extrabold relative ${s ? 'bg-gradient-to-br from-amber-400 to-purple-700 text-white border-2 border-amber-300 speaking-ring' : 'bg-white/10 text-white/60 border border-white/15'}">
             ${av}
             ${s && s.muted ? '<span class="absolute bottom-0 right-0 bg-rose-600 text-[9px] rounded-full px-1">🔇</span>' : ''}
           </div>
@@ -1131,16 +1165,18 @@
     let beautyOn = true, camFacing = 'user';
     document.getElementById('beautyBtn').addEventListener('click', () => {
       beautyOn = !beautyOn;
-      document.getElementById('localVideo').style.filter = beautyOn ? 'brightness(1.08) contrast(1.04) saturate(1.14)' : 'none';
-      showToast(beautyOn ? '✨ Gözəllik filtri açıldı' : 'Filtr bağlandı');
+      document.getElementById('localVideo').style.filter = beautyOn ? 'contrast(1.06) saturate(1.08) brightness(1.03)' : 'none';
+      showToast(beautyOn ? '✨ Aydınlıq filtri açıldı' : 'Orijinal kamera');
     });
     document.getElementById('switchCamBtn').addEventListener('click', async () => {
       camFacing = camFacing === 'user' ? 'environment' : 'user';
       try {
-        const ns = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: camFacing } });
+        const ns = window._getBestCameraStream ? await window._getBestCameraStream(camFacing) : await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: camFacing, width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 } } });
         if (localStream) localStream.getTracks().forEach(t => t.stop());
         localStream = ns;
-        document.getElementById('localVideo').srcObject = localStream;
+        const lv = document.getElementById('localVideo');
+        lv.srcObject = localStream;
+        lv.style.transform = (camFacing === 'environment') ? 'none' : 'scaleX(-1)';
         Object.values(peers).forEach(pc => {
           const senders = pc.getSenders();
           localStream.getTracks().forEach(tr => {
