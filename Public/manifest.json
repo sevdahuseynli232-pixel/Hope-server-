@@ -1,15 +1,26 @@
 {
-  "name": "Hope — Canlı Səsli Otaq",
+  "id": "/",
+  "name": "Hope — Canlı Səsli Platforma",
   "short_name": "Hope",
+  "description": "Hope — Canlı səsli otaqlar, PK yarışları və agentlik platforması",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#120b24",
+  "background_color": "#110a22",
   "theme_color": "#160d2b",
   "icons": [
     {
-      "src": "https://iridescent-smakager-4bfe0d.netlify.app/icon.jpg",
-      "sizes": "1024x1024",
-      "type": "image/jpeg"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
+
