@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#160d2b" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #3b1d60, #110a22 70%); color: #f8fafc; margin: 0; min-height: 100vh; overflow-x: hidden; }
+    html, body { height: 100%; width: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #3b1d60, #110a22 70%); color: #f8fafc; }
+    input, select, textarea { font-size: 16px !important; }
     .glass-card { background: rgba(27, 17, 50, 0.92); border: 1px solid rgba(251, 191, 36, 0.22); }
     .gold-btn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #140b29; }
     .purple-btn { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #ffffff; }
@@ -16,7 +18,7 @@
   </style>
 </head>
 <body class="flex justify-center p-0 sm:p-4">
-  <div class="w-full max-w-md min-h-screen sm:min-h-[820px] glass-card sm:rounded-3xl flex flex-col overflow-hidden relative">
+  <div class="w-full max-w-md h-full sm:h-[820px] glass-card sm:rounded-3xl flex flex-col overflow-hidden relative">
 
     <header class="px-4 py-3 border-b border-amber-400/20 flex items-center justify-between bg-[#160d2b] shrink-0">
       <div class="flex items-center gap-2">
@@ -45,7 +47,7 @@
       </div>
     </div>
 
-    <main class="flex-1 overflow-y-auto p-4 pb-24">
+    <main class="flex-1 overflow-y-auto p-3 pb-4">
 
       <section id="view-rooms" class="space-y-3">
         <div class="flex items-center justify-between">
@@ -94,7 +96,7 @@
           </div>
         </div>
         <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
-        <div id="roomChatBox" class="h-36 overflow-y-auto bg-[#0e081d] rounded-2xl p-3 border border-purple-500/20 space-y-1.5 text-xs"></div>
+        <div id="roomChatBox" class="h-24 overflow-y-auto bg-[#0e081d] rounded-2xl p-2.5 border border-purple-500/20 space-y-1 text-xs"></div>
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
@@ -131,9 +133,14 @@
             <button id="copyCodeBtn" class="px-3 py-2 rounded-xl bg-purple-900 border border-amber-400/30 text-xs font-semibold text-amber-300 shrink-0">Kodu Kopyala</button>
           </div>
           <div class="flex items-center justify-between text-[11px] text-purple-200">
-            <span>Dəvət Kodu: <strong id="currentAgencyCode" class="text-amber-300">HOPE77</strong></span>
-            <button id="openAddHostBtn" class="px-3 py-1 rounded-xl purple-btn text-xs font-semibold">+ Host Qoş</button>
+            <span>👑 Ajans Sahibi: <strong id="currentAgencyOwner" class="text-white">-</strong></span>
+            <span>Kod: <strong id="currentAgencyCode" class="text-amber-300">HOPE77</strong></span>
           </div>
+          <div class="flex items-center justify-between gap-2">
+            <button id="joinAgencySelfBtn" class="flex-1 py-1.5 rounded-xl gold-btn text-xs font-bold">🎙️ Yayıncı Ol (Ajansa Qeyd Ol)</button>
+            <button id="openAddHostBtn" class="px-3 py-1.5 rounded-xl purple-btn text-xs font-semibold shrink-0">+ Yayıncı</button>
+          </div>
+          <div id="myAgencyStatus" class="text-[11px] text-emerald-300 font-semibold hidden"></div>
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-purple-950/60 p-2.5 rounded-2xl border border-amber-400/20 text-center">
@@ -288,7 +295,7 @@
       </section>
     </main>
 
-    <nav class="fixed bottom-0 w-full max-w-md bg-[#140b29]/95 border-t border-amber-400/20 px-2 py-2 flex justify-around items-center z-30">
+    <nav class="shrink-0 w-full bg-[#140b29]/95 border-t border-amber-400/20 px-2 py-2 flex justify-around items-center z-30">
       <button data-tab="rooms" class="nav-btn flex flex-col items-center text-amber-400"><span class="text-lg">🎙️</span><span class="text-[10px] font-semibold">Otaqlar</span></button>
       <button data-tab="room" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🎧</span><span class="text-[10px] font-semibold">Otaq</span></button>
       <button data-tab="messages" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💬</span><span class="text-[10px] font-semibold">Mesaj</span></button>
@@ -328,19 +335,37 @@
       </div>
     </div>
 
-    <div id="giftModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center p-3">
-      <div class="w-full max-w-md bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
-        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Hədiyyə Göndər</h3><button id="closeGiftBtn" class="text-purple-300 font-bold px-2">✕</button></div>
-        <input id="giftRecipientInput" type="text" placeholder="Kimə? (Ad və ya ID, məs: Sevinc və ya 1)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-amber-400/35 text-xs text-white" />
-        <div class="grid grid-cols-4 gap-2">
-          <button data-gift="Qızılgül" data-emoji="🌹" data-cost="10" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🌹</div><div class="text-[10px] font-bold mt-1">10 🪙</div></button>
-          <button data-gift="Ürək" data-emoji="💖" data-cost="50" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💖</div><div class="text-[10px] font-bold mt-1">50 🪙</div></button>
-          <button data-gift="Kəpənək" data-emoji="🦋" data-cost="100" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🦋</div><div class="text-[10px] font-bold mt-1">100 🪙</div></button>
-          <button data-gift="Tac" data-emoji="👑" data-cost="250" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">👑</div><div class="text-[10px] font-bold mt-1">250 🪙</div></button>
-          <button data-gift="Brilyant" data-emoji="💎" data-cost="500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💎</div><div class="text-[10px] font-bold mt-1">500 🪙</div></button>
-          <button data-gift="Qəsr" data-emoji="🏰" data-cost="1000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏰</div><div class="text-[10px] font-bold mt-1">1,000 🪙</div></button>
-          <button data-gift="Maşın" data-emoji="🏎️" data-cost="2500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏎️</div><div class="text-[10px] font-bold mt-1">2,500 🪙</div></button>
-          <button data-gift="Raket" data-emoji="🚀" data-cost="5000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🚀</div><div class="text-[10px] font-bold mt-1">5,000 🪙</div></button>
+    <div id="giftModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center p-2">
+      <div class="w-full max-w-md max-h-[82vh] overflow-y-auto bg-[#1b1132] border border-amber-400/40 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">🎁 Hədiyyələr</h3><button id="closeGiftBtn" class="text-purple-300 font-bold px-2">✕</button></div>
+        <input id="giftRecipientInput" type="text" placeholder="Kimə? (Ad və ya ID, məs: Sevinc və ya 1)" class="w-full px-3 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/35 text-xs text-white" />
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-qty="1" class="gift-qty-btn py-1.5 rounded-xl gold-btn text-xs font-extrabold">x1</button>
+          <button data-qty="7" class="gift-qty-btn py-1.5 rounded-xl bg-purple-900/70 text-amber-300 text-xs font-extrabold">x7</button>
+          <button data-qty="77" class="gift-qty-btn py-1.5 rounded-xl bg-purple-900/70 text-amber-300 text-xs font-extrabold">x77</button>
+          <button data-qty="777" class="gift-qty-btn py-1.5 rounded-xl bg-purple-900/70 text-amber-300 text-xs font-extrabold">x777</button>
+        </div>
+        <div class="text-[10px] font-bold text-emerald-300">🍀 Şanslı Hədiyyələr (2x – 50x Coin Geri Qazan!)</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-gift="Yarpaq" data-emoji="🍀" data-cost="10" data-lucky="1" class="gift-send-btn bg-emerald-950/70 border border-emerald-400/40 rounded-xl p-2 text-center"><div class="text-xl">🍀</div><div class="text-[10px] font-bold text-emerald-300 mt-0.5">Yarpaq • 10</div></button>
+          <button data-gift="Ürək" data-emoji="💖" data-cost="20" data-lucky="1" class="gift-send-btn bg-emerald-950/70 border border-emerald-400/40 rounded-xl p-2 text-center"><div class="text-xl">💖</div><div class="text-[10px] font-bold text-emerald-300 mt-0.5">Ürək • 20</div></button>
+          <button data-gift="Rakun" data-emoji="🦝" data-cost="50" data-lucky="1" class="gift-send-btn bg-emerald-950/70 border border-emerald-400/40 rounded-xl p-2 text-center"><div class="text-xl">🦝</div><div class="text-[10px] font-bold text-emerald-300 mt-0.5">Rakun • 50</div></button>
+          <button data-gift="Aslan" data-emoji="🦁" data-cost="100" data-lucky="1" class="gift-send-btn bg-emerald-950/70 border border-emerald-400/40 rounded-xl p-2 text-center"><div class="text-xl">🦁</div><div class="text-[10px] font-bold text-emerald-300 mt-0.5">Aslan • 100</div></button>
+        </div>
+        <div class="text-[10px] font-bold text-amber-300">🎁 Klassik Hədiyyələr</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-gift="Qızılgül" data-emoji="🌹" data-cost="10" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🌹</div><div class="text-[10px] font-bold mt-0.5">10 🪙</div></button>
+          <button data-gift="Əjdaha" data-emoji="🐉" data-cost="750" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🐉</div><div class="text-[10px] font-bold mt-0.5">750 🪙</div></button>
+          <button data-gift="Kəpənək" data-emoji="🦋" data-cost="100" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🦋</div><div class="text-[10px] font-bold mt-0.5">100 🪙</div></button>
+          <button data-gift="Tac" data-emoji="👑" data-cost="250" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">👑</div><div class="text-[10px] font-bold mt-0.5">250 🪙</div></button>
+          <button data-gift="Brilyant" data-emoji="💎" data-cost="500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💎</div><div class="text-[10px] font-bold mt-0.5">500 🪙</div></button>
+          <button data-gift="Qəsr" data-emoji="🏰" data-cost="1000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏰</div><div class="text-[10px] font-bold mt-0.5">1,000 🪙</div></button>
+          <button data-gift="Maşın" data-emoji="🏎️" data-cost="2500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏎️</div><div class="text-[10px] font-bold mt-0.5">2,500 🪙</div></button>
+          <button data-gift="Raket" data-emoji="🚀" data-cost="5000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🚀</div><div class="text-[10px] font-bold mt-0.5">5,000 🪙</div></button>
+          <button data-gift="Yaxta" data-emoji="🛥️" data-cost="50000" class="gift-send-btn bg-amber-950/50 border border-amber-400/40 rounded-xl p-2 text-center"><div class="text-xl">🛥️</div><div class="text-[10px] font-bold text-amber-300 mt-0.5">50,000 🪙</div></button>
+          <button data-gift="Təyyarə" data-emoji="✈️" data-cost="100000" class="gift-send-btn bg-amber-950/50 border border-amber-400/40 rounded-xl p-2 text-center"><div class="text-xl">✈️</div><div class="text-[10px] font-bold text-amber-300 mt-0.5">100K 🪙</div></button>
+          <button data-gift="Planet" data-emoji="🪐" data-cost="500000" class="gift-send-btn bg-amber-950/50 border border-amber-400/40 rounded-xl p-2 text-center"><div class="text-xl">🪐</div><div class="text-[10px] font-bold text-amber-300 mt-0.5">500K 🪙</div></button>
+          <button data-gift="Hope İmperiya" data-emoji="🌌" data-cost="1000000" class="gift-send-btn bg-gradient-to-br from-amber-500/30 to-purple-800/60 border border-amber-300 rounded-xl p-2 text-center"><div class="text-xl">🌌</div><div class="text-[10px] font-extrabold text-amber-300 mt-0.5">1M 🪙</div></button>
         </div>
       </div>
     </div>
@@ -356,10 +381,10 @@
 
     <div id="addHostModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
-        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Agentliyə Host Qoş</h3><button id="closeHostModalBtn" class="text-purple-300 font-bold px-2">✕</button></div>
-        <input id="newHostName" type="text" placeholder="Hostun adı (məs: Lalə)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
-        <input id="joinAgencyCode" type="text" placeholder="Agentlik Dəvət Kodu (məs: HOPE77)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white uppercase" />
-        <button id="saveHostBtn" class="w-full py-2.5 rounded-xl purple-btn text-xs font-bold">Hostu Əlavə Et</button>
+        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Ajansa Qeyd Ol / Host Qoş</h3><button id="closeHostModalBtn" class="text-purple-300 font-bold px-2">✕</button></div>
+        <input id="newHostName" type="text" placeholder="Adınız / Host adı (məs: Sevinc)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+        <input id="joinAgencyCode" type="text" placeholder="Ajans Dəvət Kodu (məs: HOPE77)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white uppercase" />
+        <button id="saveHostBtn" class="w-full py-2.5 rounded-xl gold-btn text-xs font-bold">Ajansa Qeyd Ol</button>
       </div>
     </div>
   </div>
@@ -444,7 +469,7 @@
         b.classList.toggle('text-purple-300/70', !active);
       });
       if (tab === 'rooms') renderRooms();
-      if (tab === 'messages') loadMessages();
+      if (tab === 'messages') { loadMessages(); startMsgPolling(); } else { stopMsgPolling(); }
       if (tab === 'agency') loadAgencies();
       if (tab === 'wallet') { renderWallet(); loadTopUsers(); loadWithdrawals(); }
     }
@@ -545,7 +570,9 @@
         if (state.agencies.length) {
           if (!state.agencies.some(a => a.invite_code === state.selectedCode)) state.selectedCode = state.agencies[0].invite_code;
           sel.value = state.selectedCode;
+          const curAg = state.agencies.find(a => a.invite_code === state.selectedCode);
           document.getElementById('currentAgencyCode').textContent = state.selectedCode;
+          document.getElementById('currentAgencyOwner').textContent = curAg ? curAg.owner_name : '-';
           await loadHosts(state.selectedCode);
         }
       } catch (e) { showToast('Baza bağlantısı xətası'); }
@@ -560,12 +587,20 @@
         const totComm = state.hosts.reduce((a, h) => a + (Number(h.beans || 0) / 2000) * 0.15, 0);
         document.getElementById('kpiHours').textContent = totH + 's';
         document.getElementById('kpiComm').textContent = '$' + totComm.toFixed(1);
+        const myEl = document.getElementById('myAgencyStatus');
+        if (state.user) {
+          const curAg = state.agencies.find(a => a.invite_code === state.selectedCode);
+          const isOwner = curAg && curAg.owner_name.toLowerCase() === state.user.username.toLowerCase();
+          const joined = state.hosts.some(h => h.host_name.toLowerCase() === state.user.username.toLowerCase());
+          myEl.textContent = isOwner ? '👑 Siz bu ajansın Sahibisiniz' : (joined ? '🎙️ Siz bu ajansda Yayıncısınız' : '');
+          myEl.classList.toggle('hidden', !isOwner && !joined);
+        } else { myEl.classList.add('hidden'); }
         document.getElementById('agencyHostList').innerHTML = state.hosts.length ? state.hosts.map(h => `
           <div class="bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3 flex justify-between items-center">
-            <div><div class="text-xs font-bold text-white">${h.host_name}</div><div class="text-[10px] text-purple-300">${Number(h.beans || 0).toLocaleString()} Bal</div></div>
+            <div><div class="text-xs font-bold text-white">🎙️ ${h.host_name} <span class="text-[10px] text-purple-300 font-normal">(Yayıncı)</span></div><div class="text-[10px] text-purple-300">${Number(h.beans || 0).toLocaleString()} Bal</div></div>
             <div class="text-right"><div class="text-xs font-bold text-amber-300">${h.hours || 0} saat</div><div class="text-[10px] text-emerald-400">Aktiv</div></div>
           </div>
-        `).join('') : '<div class="text-center text-xs text-purple-300 py-4">Bu agentlikdə hələ host yoxdur. "+ Host Qoş" basın.</div>';
+        `).join('') : '<div class="text-center text-xs text-purple-300 py-4">Bu ajansda hələ yayıncı yoxdur. "🎙️ Yayıncı Ol" basın.</div>';
       } catch (e) { showToast('Host siyahısı xətası'); }
     }
 
@@ -591,15 +626,26 @@
       addLog('Sistem', `"${title}" otağına qoşuldunuz.`);
     }
 
+    let roomSeats = Array(8).fill(null);
     function renderSeats(seats) {
+      roomSeats = Array.isArray(seats) ? seats : Array(8).fill(null);
       const g = document.getElementById('seatsGrid');
-      g.innerHTML = seats.map((s, i) => `
+      g.innerHTML = roomSeats.map((s, i) => `
         <div data-idx="${i}" class="seat-btn bg-purple-950/70 border ${s ? 'border-amber-400 speaking-ring' : 'border-dashed border-purple-400/35'} rounded-2xl p-2 text-center cursor-pointer">
           <div class="text-lg">${s ? (s.muted ? '🔇' : '🎙️') : '+'}</div>
-          <div class="text-[10px] text-white truncate mt-1">${s ? s.name : 'Yer #' + (i + 1)}</div>
+          <div class="text-[10px] text-white truncate mt-1 font-semibold">${s ? s.name : 'Yer #' + (i + 1)}</div>
         </div>
       `).join('');
-      g.querySelectorAll('.seat-btn').forEach(b => b.addEventListener('click', () => { if (currentRoom) socket.emit('take-seat', { roomId: currentRoom, seatIndex: Number(b.dataset.idx) }); }));
+      g.querySelectorAll('.seat-btn').forEach(b => b.addEventListener('click', () => {
+        const idx = Number(b.dataset.idx);
+        const myName = state.user ? state.user.username : 'Qonaq';
+        if (!currentRoom) currentRoom = 'hope-global';
+        if (roomSeats[idx] && roomSeats[idx].name !== myName) { showToast('Bu yer artıq doludur!'); return; }
+        roomSeats = roomSeats.map(s => (s && s.name === myName) ? null : s);
+        roomSeats[idx] = { name: myName, muted };
+        renderSeats(roomSeats);
+        socket.emit('take-seat', { roomId: currentRoom, seatIndex: idx, userName: myName });
+      }));
     }
 
     function createPC(id) {
@@ -700,8 +746,21 @@
     });
     document.getElementById('roomFollowBtn').addEventListener('click', () => toggleFollow(currentRoomHost, document.getElementById('roomFollowBtn')));
     document.getElementById('threadFollowBtn').addEventListener('click', () => toggleFollow(activeChatPartner, document.getElementById('threadFollowBtn')));
-    document.getElementById('micToggleBtn').addEventListener('click', () => { muted = !muted; if (localStream) localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq'; if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted }); });
-    document.getElementById('leaveSeatBtn').addEventListener('click', () => { if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom }); });
+    document.getElementById('micToggleBtn').addEventListener('click', () => {
+      muted = !muted;
+      if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !muted);
+      document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq';
+      const myName = state.user ? state.user.username : 'Qonaq';
+      roomSeats = roomSeats.map(s => (s && s.name === myName) ? { ...s, muted } : s);
+      renderSeats(roomSeats);
+      if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted });
+    });
+    document.getElementById('leaveSeatBtn').addEventListener('click', () => {
+      const myName = state.user ? state.user.username : 'Qonaq';
+      roomSeats = roomSeats.map(s => (s && s.name === myName) ? null : s);
+      renderSeats(roomSeats);
+      if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom });
+    });
     document.getElementById('sendChatBtn').addEventListener('click', () => { const i = document.getElementById('roomChatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } });
     document.querySelectorAll('.emoji-btn').forEach(b => b.addEventListener('click', () => {
       const inp = document.getElementById('roomChatInput');
@@ -713,15 +772,31 @@
       if (!inp.value.trim() && state.user) inp.value = state.user.username;
       document.getElementById('giftModal').classList.remove('hidden');
     });
+    let giftQty = 1;
     document.getElementById('closeGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.add('hidden'));
+    document.querySelectorAll('.gift-qty-btn').forEach(b => b.addEventListener('click', () => {
+      giftQty = Number(b.dataset.qty);
+      document.querySelectorAll('.gift-qty-btn').forEach(x => {
+        x.className = x === b ? 'gift-qty-btn py-1.5 rounded-xl gold-btn text-xs font-extrabold' : 'gift-qty-btn py-1.5 rounded-xl bg-purple-900/70 text-amber-300 text-xs font-extrabold';
+      });
+    }));
     document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', async () => {
-      const cost = Number(b.dataset.cost), giftName = b.dataset.gift, emoji = b.dataset.emoji || '🎁';
+      const unitCost = Number(b.dataset.cost), totalCost = unitCost * giftQty, giftName = b.dataset.gift, emoji = b.dataset.emoji || '🎁', isLucky = b.dataset.lucky === '1';
       const recipient = document.getElementById('giftRecipientInput').value.trim();
       if (!recipient) { showToast('Hədiyyə alan istifadəçinin adını yazın!'); return; }
-      if (state.coins < cost) { showToast('Coin çatmır!'); return; }
-      state.coins -= cost;
+      if (state.coins < totalCost) { showToast(`Coin çatmır! (${totalCost.toLocaleString()} 🪙 lazımdır)`); return; }
+      let winCoins = 0, maxMult = 0;
+      if (isLucky) {
+        for (let i = 0; i < giftQty; i++) {
+          const r = Math.random();
+          const m = r < 0.01 ? 50 : (r < 0.03 ? 20 : (r < 0.08 ? 10 : (r < 0.20 ? 5 : (r < 0.50 ? 2 : 0))));
+          if (m > maxMult) maxMult = m;
+          winCoins += unitCost * m;
+        }
+      }
+      state.coins = state.coins - totalCost + winCoins;
       if (state.user && state.user.username.toLowerCase() === recipient.toLowerCase()) {
-        state.beans += cost;
+        state.beans += totalCost;
       }
       renderWallet();
       await syncCoins();
@@ -731,15 +806,19 @@
         if (rows.length) {
           const target = rows[0];
           if (!state.user || target.id !== state.user.id) {
-            await sbFetch('/hope_users?id=eq.' + target.id, 'PATCH', { beans: Number(target.beans || 0) + cost });
+            await sbFetch('/hope_users?id=eq.' + target.id, 'PATCH', { beans: Number(target.beans || 0) + totalCost });
           }
-          showToast(`${emoji} ${target.username} hesabına +${cost} Bal düşdü!`);
-        } else {
-          showToast('Hədiyyə göndərildi, amma bu adda hesab tapılmadı!');
         }
-      } catch (e) { showToast('Bal köçürmə xətası'); }
-      showGiftBanner(emoji, `${state.user ? state.user.username : 'Qonaq'} → ${recipient}: ${giftName} (${cost} 🪙)`);
-      if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName, emoji, coins: cost, recipient });
+      } catch (e) {}
+      const label = `${giftName}${giftQty > 1 ? ' x' + giftQty : ''}`;
+      if (winCoins > 0) {
+        addLog('🍀', `${state.user ? state.user.username : 'Qonaq'} (${label}) ${maxMult}x ŞANS! +${winCoins.toLocaleString()} Coin UDDU!`, true);
+        showToast(`🍀 ${maxMult}x ŞANS! +${winCoins.toLocaleString()} 🪙 uddunuz!`);
+      } else {
+        showToast(`${emoji} ${recipient} hesabına +${totalCost.toLocaleString()} Bal düşdü!`);
+      }
+      showGiftBanner(emoji, `${state.user ? state.user.username : 'Qonaq'} → ${recipient}: ${label} (${totalCost.toLocaleString()} 🪙)`);
+      if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: label, emoji, coins: totalCost, recipient });
       document.getElementById('giftModal').classList.add('hidden');
     }));
     document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { showToast('Coin almaq üçün Admin (Rəsmi Satıcı) ilə əlaqə saxlayın!'); }));
@@ -1005,7 +1084,7 @@
     });
     document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem('hope_user'); state.user = null; updateAuthUI(); document.getElementById('authModal').classList.add('hidden'); showToast('Hesabdan çıxdınız'); });
 
-    document.getElementById('agencySelect').addEventListener('change', (e) => { state.selectedCode = e.target.value; document.getElementById('currentAgencyCode').textContent = state.selectedCode; loadHosts(state.selectedCode); });
+    document.getElementById('agencySelect').addEventListener('change', (e) => { state.selectedCode = e.target.value; const curAg = state.agencies.find(a => a.invite_code === state.selectedCode); document.getElementById('currentAgencyCode').textContent = state.selectedCode; document.getElementById('currentAgencyOwner').textContent = curAg ? curAg.owner_name : '-'; loadHosts(state.selectedCode); });
     document.getElementById('copyCodeBtn').addEventListener('click', () => { navigator.clipboard?.writeText(state.selectedCode); showToast('Kod kopyalandı: ' + state.selectedCode); });
     document.getElementById('openCreateAgencyBtn').addEventListener('click', () => { document.getElementById('newAgencyOwner').value = state.user ? state.user.username : 'Aysel'; document.getElementById('createAgencyModal').classList.remove('hidden'); });
     document.getElementById('closeAgencyModalBtn').addEventListener('click', () => document.getElementById('createAgencyModal').classList.add('hidden'));
@@ -1015,12 +1094,33 @@
       const code = 'HOPE' + Math.floor(100 + Math.random() * 900);
       try { await sbFetch('/agencies', 'POST', { name, owner_name: owner, invite_code: code }); state.selectedCode = code; document.getElementById('newAgencyName').value = ''; document.getElementById('createAgencyModal').classList.add('hidden'); showToast('Agentlik yaradıldı! Kod: ' + code); await loadAgencies(); } catch (e) { showToast('Yaratma xətası'); }
     });
-    document.getElementById('openAddHostBtn').addEventListener('click', () => { document.getElementById('joinAgencyCode').value = state.selectedCode; document.getElementById('addHostModal').classList.remove('hidden'); });
+    let msgPollTimer = null;
+    function startMsgPolling() { stopMsgPolling(); msgPollTimer = setInterval(loadMessages, 4000); }
+    function stopMsgPolling() { if (msgPollTimer) { clearInterval(msgPollTimer); msgPollTimer = null; } }
+
+    document.getElementById('joinAgencySelfBtn').addEventListener('click', () => {
+      if (!state.user) { showToast('Ajansa qeyd olmaq üçün əvvəlcə Giriş edin!'); return; }
+      document.getElementById('newHostName').value = state.user.username;
+      document.getElementById('joinAgencyCode').value = state.selectedCode;
+      document.getElementById('addHostModal').classList.remove('hidden');
+    });
+    document.getElementById('openAddHostBtn').addEventListener('click', () => { document.getElementById('newHostName').value = ''; document.getElementById('joinAgencyCode').value = state.selectedCode; document.getElementById('addHostModal').classList.remove('hidden'); });
     document.getElementById('closeHostModalBtn').addEventListener('click', () => document.getElementById('addHostModal').classList.add('hidden'));
     document.getElementById('saveHostBtn').addEventListener('click', async () => {
       const hostName = document.getElementById('newHostName').value.trim(), code = document.getElementById('joinAgencyCode').value.trim().toUpperCase();
       if (!hostName || !code) { showToast('Ad və kod yazın!'); return; }
-      try { await sbFetch('/agency_hosts', 'POST', { agency_code: code, host_name: hostName, hours: 0, beans: 0 }); document.getElementById('newHostName').value = ''; document.getElementById('addHostModal').classList.add('hidden'); showToast(hostName + ' agentliyə qoşuldu!'); state.selectedCode = code; await loadAgencies(); } catch (e) { showToast('Qoşulma xətası'); }
+      try {
+        const ag = await sbFetch('/agencies?invite_code=eq.' + encodeURIComponent(code) + '&select=invite_code');
+        if (!ag.length) { showToast('Bu dəvət kodu ilə ajans tapılmadı!'); return; }
+        const ex = await sbFetch('/agency_hosts?agency_code=eq.' + encodeURIComponent(code) + '&host_name=eq.' + encodeURIComponent(hostName) + '&select=id');
+        if (ex.length) { showToast('Artıq bu ajansa qeyd olmusunuz!'); document.getElementById('addHostModal').classList.add('hidden'); return; }
+        await sbFetch('/agency_hosts', 'POST', { agency_code: code, host_name: hostName, hours: 0, beans: 0 });
+        document.getElementById('newHostName').value = '';
+        document.getElementById('addHostModal').classList.add('hidden');
+        showToast('✅ ' + hostName + ' ajansa qeyd oldu!');
+        state.selectedCode = code;
+        await loadAgencies();
+      } catch (e) { showToast('Qeydiyyat xətası'); }
     });
 
     updateAuthUI();
