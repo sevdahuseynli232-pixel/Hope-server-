@@ -38,6 +38,13 @@
       <div id="toastMsg" class="px-4 py-2 rounded-xl bg-amber-400 text-[#140b29] text-xs font-bold shadow-xl"></div>
     </div>
 
+    <div id="giftBanner" class="pointer-events-none fixed inset-x-0 top-20 z-50 hidden flex justify-center px-4">
+      <div class="bg-gradient-to-r from-amber-500 via-pink-600 to-purple-700 border-2 border-amber-300 rounded-2xl px-5 py-3 shadow-2xl text-center animate-bounce">
+        <div id="giftBannerEmoji" class="text-4xl">🎁</div>
+        <div id="giftBannerText" class="text-xs font-extrabold text-white mt-1"></div>
+      </div>
+    </div>
+
     <main class="flex-1 overflow-y-auto p-4 pb-24">
 
       <section id="view-rooms" class="space-y-3">
@@ -75,6 +82,16 @@
         </div>
         <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
         <div id="roomChatBox" class="h-36 overflow-y-auto bg-[#0e081d] rounded-2xl p-3 border border-purple-500/20 space-y-1.5 text-xs"></div>
+        <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">😂</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">👏</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🎤</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">👑</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🌹</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">💎</button>
+        </div>
         <div class="flex gap-2">
           <input id="roomChatInput" type="text" placeholder="Mesaj yaz..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0e081d] border border-purple-500/30 text-xs text-white" />
           <button id="sendChatBtn" class="px-3.5 py-2 rounded-xl purple-btn text-xs font-semibold shrink-0">Göndər</button>
@@ -123,6 +140,10 @@
       </section>
 
       <section id="view-wallet" class="hidden space-y-3">
+        <div id="userIdCard" class="hidden bg-purple-950/70 px-3 py-2 rounded-2xl border border-amber-400/30 flex items-center justify-between text-xs">
+          <span>🆔 İstifadəçi ID: <strong id="walletUserId" class="text-amber-300">-</strong></span>
+          <button id="copyIdBtn" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-amber-400/30 text-[10px] font-bold text-amber-300">ID Kopyala</button>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-purple-950/60 p-3 rounded-2xl border border-amber-400/20">
             <div class="text-[11px] text-purple-300">Coin Balansı</div>
@@ -136,20 +157,20 @@
         <div class="bg-gradient-to-r from-violet-900/70 to-amber-500/20 p-3 rounded-2xl border border-amber-400/40 flex items-center justify-between">
           <div>
             <div class="text-xs font-bold text-amber-300">🎰 Bəxt Çarxı (Mini Oyun)</div>
-            <div class="text-[10px] text-purple-200">50 Coin ver • 500 Coin-ə qədər ud!</div>
+            <div class="text-[10px] text-purple-200">10 Coin ver • 100 Coin-ə qədər ud!</div>
           </div>
-          <button id="spinWheelBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Fırlat (50 🪙)</button>
+          <button id="spinWheelBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Fırlat (10 🪙)</button>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-purple-400/30 space-y-1.5">
             <div class="text-xs font-bold text-amber-300">🎲 Zər Oyunu</div>
-            <div class="text-[10px] text-purple-200">50 🪙 • Qoşa = 250 🪙</div>
-            <button id="diceBtn" class="w-full py-1.5 rounded-xl purple-btn text-[11px] font-bold">Zər At (50 🪙)</button>
+            <div class="text-[10px] text-purple-200">10 🪙 • Qoşa = 50 🪙</div>
+            <button id="diceBtn" class="w-full py-1.5 rounded-xl purple-btn text-[11px] font-bold">Zər At (10 🪙)</button>
           </div>
           <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-purple-400/30 space-y-1.5">
             <div class="text-xs font-bold text-amber-300">🎁 Şans Qutusu</div>
-            <div class="text-[10px] text-purple-200">100 🪙 • 350 🪙-ə qədər</div>
+            <div class="text-[10px] text-purple-200">25 🪙 • 100 🪙-ə qədər</div>
             <div class="grid grid-cols-3 gap-1">
               <button class="box-btn py-1.5 rounded-lg gold-btn text-[11px] font-bold" data-box="1">📦1</button>
               <button class="box-btn py-1.5 rounded-lg gold-btn text-[11px] font-bold" data-box="2">📦2</button>
@@ -178,7 +199,7 @@
                 <div id="adminPanel" class="hidden bg-gradient-to-r from-amber-500/25 to-rose-900/50 p-3 rounded-2xl border border-amber-400/60 space-y-2">
           <div class="text-xs font-bold text-amber-300">👑 Admin: İstifadəçiyə Coin Göndər</div>
           <div class="flex gap-2">
-            <input id="adminTargetUser" type="text" placeholder="İstifadəçi adı (məs: Sevinc)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/30 text-xs text-white" />
+            <input id="adminTargetUser" type="text" placeholder="Ad və ya ID (məs: Sevinc və ya 1)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/30 text-xs text-white" />
             <input id="adminCoinAmt" type="number" placeholder="Coin" class="w-24 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/30 text-xs text-white" />
           </div>
           <button id="adminSendCoinBtn" class="w-full py-2 rounded-xl gold-btn text-xs font-bold">Balansa Coin Köçür</button>
@@ -190,18 +211,49 @@
 
         <h3 class="text-xs font-bold text-purple-100">Rəsmi Satıcıdan Coin Artır</h3>
         <div class="grid grid-cols-3 gap-2">
-          <button data-coins="1000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">1,000 🪙</div><div class="text-[10px] text-purple-200">$1</div></button>
-          <button data-coins="5000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">5,000 🪙</div><div class="text-[10px] text-purple-200">$5</div></button>
-          <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10,000 🪙</div><div class="text-[10px] text-purple-200">$10</div></button>
+          <button data-coins="2000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">2,000 🪙</div><div class="text-[10px] text-purple-200">$1 (Ucuz)</div></button>
+          <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10,000 🪙</div><div class="text-[10px] text-purple-200">$5</div></button>
+          <button data-coins="25000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">25,000 🪙</div><div class="text-[10px] text-purple-200">$10</div></button>
         </div>
         <h3 class="text-xs font-bold text-purple-100 pt-1">🏆 Top İstifadəçilər (Reytinq)</h3>
         <div id="topUsersList" class="space-y-1.5"></div>
       </section>
+
+      <section id="view-messages" class="hidden space-y-3">
+        <div class="bg-gradient-to-r from-sky-900/60 to-purple-950/80 p-3 rounded-2xl border border-sky-400/40 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300">🛡️ Hope Rəsmi Sistem <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-[10px]">✓ Rəsmi</span></span>
+            <button id="refreshMsgBtn" class="px-2 py-0.5 rounded-lg bg-purple-900 text-[10px] text-purple-200">Yenilə</button>
+          </div>
+          <div id="officialNoticeBox" class="text-[11px] text-purple-100">Xoş gəldiniz! Hope rəsmi yenilikləri və sistem bildirişləri burada görünəcək.</div>
+        </div>
+
+        <div id="adminOfficialBox" class="hidden bg-purple-950/70 p-3 rounded-2xl border border-sky-400/40 space-y-2">
+          <div class="text-xs font-bold text-sky-300">📢 Admin: Rəsmi Sistem Elanı Paylaş</div>
+          <div class="flex gap-2">
+            <input id="officialMsgInput" type="text" placeholder="Rəsmi elan mətni..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-sky-400/30 text-xs text-white" />
+            <button id="sendOfficialBtn" class="px-3 py-1.5 rounded-xl bg-sky-500 text-black text-xs font-bold shrink-0">Paylaş</button>
+          </div>
+        </div>
+
+        <div class="bg-purple-950/70 p-3 rounded-2xl border border-amber-400/25 space-y-2">
+          <div class="text-xs font-bold text-amber-300">✉️ Şəxsi Mesaj Göndər (DM)</div>
+          <input id="dmReceiver" type="text" placeholder="Kimə (Ad və ya ID, məs: Aysel və ya 1)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+          <div class="flex gap-2">
+            <input id="dmText" type="text" placeholder="Mesajınız..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+            <button id="sendDmBtn" class="px-3.5 py-1.5 rounded-xl gold-btn text-xs font-bold shrink-0">Göndər</button>
+          </div>
+        </div>
+
+        <h3 class="text-xs font-bold text-purple-100">💬 Mesajlar</h3>
+        <div id="messagesList" class="space-y-2"></div>
+      </section>
     </main>
 
-    <nav class="fixed bottom-0 w-full max-w-md bg-[#140b29]/95 border-t border-amber-400/20 px-4 py-2 flex justify-around items-center z-30">
+    <nav class="fixed bottom-0 w-full max-w-md bg-[#140b29]/95 border-t border-amber-400/20 px-2 py-2 flex justify-around items-center z-30">
       <button data-tab="rooms" class="nav-btn flex flex-col items-center text-amber-400"><span class="text-lg">🎙️</span><span class="text-[10px] font-semibold">Otaqlar</span></button>
-      <button data-tab="room" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🎧</span><span class="text-[10px] font-semibold">Canlı Otaq</span></button>
+      <button data-tab="room" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🎧</span><span class="text-[10px] font-semibold">Otaq</span></button>
+      <button data-tab="messages" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💬</span><span class="text-[10px] font-semibold">Mesaj</span></button>
       <button data-tab="agency" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🏢</span><span class="text-[10px] font-semibold">Agentlik</span></button>
       <button data-tab="wallet" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💰</span><span class="text-[10px] font-semibold">Cüzdan</span></button>
     </nav>
@@ -227,11 +279,16 @@
     <div id="giftModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center p-3">
       <div class="w-full max-w-md bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Hədiyyə Göndər</h3><button id="closeGiftBtn" class="text-purple-300 font-bold px-2">✕</button></div>
+        <input id="giftRecipientInput" type="text" placeholder="Kimə? (Ad və ya ID, məs: Sevinc və ya 1)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-amber-400/35 text-xs text-white" />
         <div class="grid grid-cols-4 gap-2">
-          <button data-gift="Qızılgül" data-cost="100" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🌹</div><div class="text-[10px] font-bold mt-1">100 🪙</div></button>
-          <button data-gift="Ürək" data-cost="500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💖</div><div class="text-[10px] font-bold mt-1">500 🪙</div></button>
-          <button data-gift="Tac" data-cost="2000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">👑</div><div class="text-[10px] font-bold mt-1">2,000 🪙</div></button>
-          <button data-gift="Qəsr" data-cost="5000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏰</div><div class="text-[10px] font-bold mt-1">5,000 🪙</div></button>
+          <button data-gift="Qızılgül" data-emoji="🌹" data-cost="10" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🌹</div><div class="text-[10px] font-bold mt-1">10 🪙</div></button>
+          <button data-gift="Ürək" data-emoji="💖" data-cost="50" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💖</div><div class="text-[10px] font-bold mt-1">50 🪙</div></button>
+          <button data-gift="Kəpənək" data-emoji="🦋" data-cost="100" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🦋</div><div class="text-[10px] font-bold mt-1">100 🪙</div></button>
+          <button data-gift="Tac" data-emoji="👑" data-cost="250" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">👑</div><div class="text-[10px] font-bold mt-1">250 🪙</div></button>
+          <button data-gift="Brilyant" data-emoji="💎" data-cost="500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">💎</div><div class="text-[10px] font-bold mt-1">500 🪙</div></button>
+          <button data-gift="Qəsr" data-emoji="🏰" data-cost="1000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏰</div><div class="text-[10px] font-bold mt-1">1,000 🪙</div></button>
+          <button data-gift="Maşın" data-emoji="🏎️" data-cost="2500" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🏎️</div><div class="text-[10px] font-bold mt-1">2,500 🪙</div></button>
+          <button data-gift="Raket" data-emoji="🚀" data-cost="5000" class="gift-send-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2 text-center"><div class="text-xl">🚀</div><div class="text-[10px] font-bold mt-1">5,000 🪙</div></button>
         </div>
       </div>
     </div>
@@ -302,14 +359,20 @@
       const btn = document.getElementById('authBtn');
       const out = document.getElementById('logoutBtn');
       if (state.user) {
-        btn.textContent = '⭐ ' + state.user.username;
-        out.classList.remove('hidden');
         const em = (state.user.email || '').toLowerCase();
-        document.getElementById('adminPanel').classList.toggle('hidden', em !== 'sevdahuseynli232@gmail.com' && em !== 'canelinehmetov@gmail.com');
+        const isAdm = (em === 'sevdahuseynli232@gmail.com' || em === 'canelinehmetov@gmail.com');
+        btn.textContent = (isAdm ? '🛡️ ✓ ' : '⭐ ') + state.user.username + ' #' + state.user.id;
+        out.classList.remove('hidden');
+        document.getElementById('userIdCard').classList.remove('hidden');
+        document.getElementById('walletUserId').textContent = state.user.id;
+        document.getElementById('adminPanel').classList.toggle('hidden', !isAdm);
+        document.getElementById('adminOfficialBox').classList.toggle('hidden', !isAdm);
       } else {
         btn.textContent = '👤 Giriş / Qeyd';
         out.classList.add('hidden');
+        document.getElementById('userIdCard').classList.add('hidden');
         document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('adminOfficialBox').classList.add('hidden');
       }
       renderWallet();
     }
@@ -323,13 +386,14 @@
     }
 
     function switchTab(tab) {
-      ['rooms', 'room', 'agency', 'wallet'].forEach(t => document.getElementById('view-' + t).classList.toggle('hidden', t !== tab));
+      ['rooms', 'room', 'messages', 'agency', 'wallet'].forEach(t => document.getElementById('view-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.nav-btn').forEach(b => {
         const active = b.dataset.tab === tab;
         b.classList.toggle('text-amber-400', active);
         b.classList.toggle('text-purple-300/70', !active);
       });
       if (tab === 'rooms') renderRooms();
+      if (tab === 'messages') loadMessages();
       if (tab === 'agency') loadAgencies();
       if (tab === 'wallet') { renderWallet(); loadTopUsers(); loadWithdrawals(); }
     }
@@ -348,10 +412,10 @@
 
     async function loadTopUsers() {
       try {
-        const data = await sbFetch('/hope_users?select=username,coins&order=coins.desc&limit=5');
+        const data = await sbFetch('/hope_users?select=id,username,coins&order=coins.desc&limit=5');
         document.getElementById('topUsersList').innerHTML = (data && data.length) ? data.map((u, i) => `
           <div class="bg-purple-950/60 border border-purple-500/25 rounded-xl px-3 py-2 flex justify-between text-xs">
-            <span>#${i + 1} <strong>${u.username}</strong></span>
+            <span>#${i + 1} <strong>${u.username}</strong> <span class="text-[10px] text-purple-300">(ID: ${u.id})</span></span>
             <span class="text-amber-300 font-bold">${Number(u.coins).toLocaleString()} 🪙</span>
           </div>
         `).join('') : '<div class="text-[11px] text-purple-300">İlk qeydiyyatdan keçən siz olun!</div>';
@@ -432,7 +496,24 @@
     socket.on('ice-candidate', async ({ senderId, candidate }) => { if (peers[senderId]) await peers[senderId].addIceCandidate(new RTCIceCandidate(candidate)); });
     socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); });
     socket.on('chat-message', ({ sender, text }) => addLog(sender, text));
-    socket.on('gift-received', ({ sender, giftName, coins }) => { state.pkLeft += coins; updatePkBar(); addLog('🎁', `${sender} ${giftName} (${coins} Coin) göndərdi!`, true); });
+    function showGiftBanner(emoji, text) {
+      const b = document.getElementById('giftBanner');
+      document.getElementById('giftBannerEmoji').textContent = emoji || '🎁';
+      document.getElementById('giftBannerText').textContent = text;
+      b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 2800);
+    }
+    socket.on('gift-received', async ({ sender, giftName, emoji, coins, recipient }) => {
+      state.pkLeft += coins; updatePkBar();
+      showGiftBanner(emoji || '🎁', `${sender} → ${recipient || 'Otaq'}: ${giftName} (${coins} 🪙)`);
+      addLog('🎁', `${sender} → ${recipient || 'Otaq'}: ${giftName} (${coins} Coin)`, true);
+      if (state.user && recipient && state.user.username.toLowerCase() === recipient.toLowerCase()) {
+        try {
+          const rows = await sbFetch('/hope_users?id=eq.' + state.user.id + '&select=beans');
+          if (rows.length) { state.beans = Number(rows[0].beans); state.user.beans = state.beans; localStorage.setItem('hope_user', JSON.stringify(state.user)); renderWallet(); }
+        } catch (e) {}
+      }
+    });
 
     function updatePkBar() {
       const t = Math.max(1, state.pkLeft + state.pkRight), p = Math.round((state.pkLeft / t) * 100);
@@ -466,16 +547,53 @@
     document.getElementById('micToggleBtn').addEventListener('click', () => { muted = !muted; if (localStream) localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq'; if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted }); });
     document.getElementById('leaveSeatBtn').addEventListener('click', () => { if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom }); });
     document.getElementById('sendChatBtn').addEventListener('click', () => { const i = document.getElementById('roomChatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } });
-    document.getElementById('openGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.remove('hidden'));
+    document.querySelectorAll('.emoji-btn').forEach(b => b.addEventListener('click', () => {
+      const inp = document.getElementById('roomChatInput');
+      inp.value += b.textContent;
+      inp.focus();
+    }));
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
+      const inp = document.getElementById('giftRecipientInput');
+      if (!inp.value.trim() && state.user) inp.value = state.user.username;
+      document.getElementById('giftModal').classList.remove('hidden');
+    });
     document.getElementById('closeGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.add('hidden'));
-    document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', () => { const cost = Number(b.dataset.cost); if (state.coins < cost) { showToast('Coin çatmır!'); return; } state.coins -= cost; renderWallet(); syncCoins(); if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: b.dataset.gift, coins: cost }); document.getElementById('giftModal').classList.add('hidden'); }));
+    document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', async () => {
+      const cost = Number(b.dataset.cost), giftName = b.dataset.gift, emoji = b.dataset.emoji || '🎁';
+      const recipient = document.getElementById('giftRecipientInput').value.trim();
+      if (!recipient) { showToast('Hədiyyə alan istifadəçinin adını yazın!'); return; }
+      if (state.coins < cost) { showToast('Coin çatmır!'); return; }
+      state.coins -= cost;
+      if (state.user && state.user.username.toLowerCase() === recipient.toLowerCase()) {
+        state.beans += cost;
+      }
+      renderWallet();
+      await syncCoins();
+      try {
+        const q = /^\d+$/.test(recipient) ? 'id=eq.' + recipient : 'username=eq.' + encodeURIComponent(recipient);
+        const rows = await sbFetch('/hope_users?' + q + '&select=id,username,beans');
+        if (rows.length) {
+          const target = rows[0];
+          if (!state.user || target.id !== state.user.id) {
+            await sbFetch('/hope_users?id=eq.' + target.id, 'PATCH', { beans: Number(target.beans || 0) + cost });
+          }
+          showToast(`${emoji} ${target.username} hesabına +${cost} Bal düşdü!`);
+        } else {
+          showToast('Hədiyyə göndərildi, amma bu adda hesab tapılmadı!');
+        }
+      } catch (e) { showToast('Bal köçürmə xətası'); }
+      showGiftBanner(emoji, `${state.user ? state.user.username : 'Qonaq'} → ${recipient}: ${giftName} (${cost} 🪙)`);
+      if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName, emoji, coins: cost, recipient });
+      document.getElementById('giftModal').classList.add('hidden');
+    }));
     document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { showToast('Coin almaq üçün Admin (Rəsmi Satıcı) ilə əlaqə saxlayın!'); }));
     document.getElementById('adminSendCoinBtn').addEventListener('click', async () => {
       const uname = document.getElementById('adminTargetUser').value.trim();
       const amt = Number(document.getElementById('adminCoinAmt').value);
       if (!uname || !amt || amt <= 0) { showToast('Ad və düzgün Coin miqdarı yazın!'); return; }
       try {
-        const rows = await sbFetch('/hope_users?username=eq.' + encodeURIComponent(uname) + '&select=*');
+        const q = /^\d+$/.test(uname) ? 'id=eq.' + uname : 'username=eq.' + encodeURIComponent(uname);
+        const rows = await sbFetch('/hope_users?' + q + '&select=*');
         if (!rows.length) { showToast('Bu adda istifadəçi tapılmadı!'); return; }
         const target = rows[0];
         const newBal = Number(target.coins || 0) + amt;
@@ -489,19 +607,19 @@
     });
     document.getElementById('vipBtn').addEventListener('click', () => showToast('HOPE VIP aktivləşdirildi!'));
     document.getElementById('diceBtn').addEventListener('click', () => {
-      if (state.coins < 50) { showToast('50 Coin lazımdır!'); return; }
+      if (state.coins < 10) { showToast('10 Coin lazımdır!'); return; }
       const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
-      const win = (d1 === d2) ? 250 : (d1 + d2 >= 8 ? 100 : 0);
-      state.coins = state.coins - 50 + win;
+      const win = (d1 === d2) ? 50 : (d1 + d2 >= 8 ? 20 : 0);
+      state.coins = state.coins - 10 + win;
       renderWallet(); syncCoins();
       showToast(`🎲 ${d1} + ${d2} = ${d1 + d2} • ${win > 0 ? '+' + win + ' Coin uddunuz!' : 'Yenidən sınayın!'}`);
     });
 
     document.querySelectorAll('.box-btn').forEach(b => b.addEventListener('click', () => {
-      if (state.coins < 100) { showToast('100 Coin lazımdır!'); return; }
-      const prizes = [0, 150, 350].sort(() => Math.random() - 0.5);
+      if (state.coins < 25) { showToast('25 Coin lazımdır!'); return; }
+      const prizes = [0, 40, 100].sort(() => Math.random() - 0.5);
       const win = prizes[Number(b.dataset.box) - 1];
-      state.coins = state.coins - 100 + win;
+      state.coins = state.coins - 25 + win;
       renderWallet(); syncCoins();
       showToast(win > 0 ? `🎁 Qutudan ${win} Coin çıxdı!` : '🎁 Qutu boş çıxdı!');
     }));
@@ -542,12 +660,65 @@
     };
 
     document.getElementById('spinWheelBtn').addEventListener('click', () => {
-      if (state.coins < 50) { showToast('50 Coin lazımdır!'); return; }
-      const prizes = [0, 50, 100, 250, 500];
+      if (state.coins < 10) { showToast('10 Coin lazımdır!'); return; }
+      const prizes = [0, 10, 25, 50, 100];
       const win = prizes[Math.floor(Math.random() * prizes.length)];
-      state.coins = state.coins - 50 + win;
+      state.coins = state.coins - 10 + win;
       renderWallet(); syncCoins();
       showToast(win > 0 ? `🎉 Təbriklər! ${win} Coin uddunuz!` : 'Bu dəfə şans gətirmədi, yenidən sınayın!');
+    });
+
+    async function loadMessages() {
+      const box = document.getElementById('messagesList');
+      try {
+        const u = state.user ? encodeURIComponent(state.user.username) : '';
+        const filter = u ? `or=(receiver.eq.ALL,receiver.eq.${u},sender.eq.${u})` : 'receiver.eq.ALL';
+        const rows = await sbFetch('/hope_messages?' + filter + '&select=*&order=created_at.desc&limit=30');
+        const off = (rows || []).find(m => m.is_official);
+        if (off) document.getElementById('officialNoticeBox').textContent = off.text;
+        box.innerHTML = (rows && rows.length) ? rows.map(m => `
+          <div class="bg-purple-950/60 border ${m.is_official ? 'border-sky-400/50' : 'border-purple-500/25'} rounded-2xl p-2.5 text-xs space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="font-bold ${m.is_official ? 'text-sky-300' : 'text-amber-300'}">${m.is_official ? '🛡️ ' + m.sender + ' ✓ Rəsmi' : m.sender + ' → ' + m.receiver}</span>
+              <span class="text-[10px] text-purple-300">${new Date(m.created_at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' })}</span>
+            </div>
+            <div class="text-purple-100">${m.text}</div>
+          </div>
+        `).join('') : '<div class="text-xs text-purple-300 text-center py-3">Hələ mesaj yoxdur.</div>';
+      } catch (e) { box.innerHTML = '<div class="text-xs text-rose-300">Mesaj cədvəli (hope_messages) hələ yaradılmayıb.</div>'; }
+    }
+
+    document.getElementById('refreshMsgBtn').addEventListener('click', loadMessages);
+    document.getElementById('copyIdBtn').addEventListener('click', () => {
+      if (state.user) { navigator.clipboard?.writeText(String(state.user.id)); showToast('ID kopyalandı: ' + state.user.id); }
+    });
+    document.getElementById('sendDmBtn').addEventListener('click', async () => {
+      if (!state.user) { showToast('Mesaj yazmaq üçün Giriş edin!'); return; }
+      let receiver = document.getElementById('dmReceiver').value.trim();
+      const text = document.getElementById('dmText').value.trim();
+      if (!receiver || !text) { showToast('Ad/ID və mesaj yazın!'); return; }
+      try {
+        if (/^\d+$/.test(receiver)) {
+          const r = await sbFetch('/hope_users?id=eq.' + receiver + '&select=username');
+          if (!r.length) { showToast('Bu ID ilə istifadəçi tapılmadı!'); return; }
+          receiver = r[0].username;
+        }
+        await sbFetch('/hope_messages', 'POST', { sender: state.user.username, receiver, text, is_official: false });
+        document.getElementById('dmText').value = '';
+        showToast('✉️ Mesaj göndərildi!');
+        loadMessages();
+      } catch (e) { showToast('Mesaj göndərmə xətası'); }
+    });
+    document.getElementById('sendOfficialBtn').addEventListener('click', async () => {
+      if (!state.user) return;
+      const text = document.getElementById('officialMsgInput').value.trim();
+      if (!text) { showToast('Elan mətnini yazın!'); return; }
+      try {
+        await sbFetch('/hope_messages', 'POST', { sender: state.user.username, receiver: 'ALL', text, is_official: true });
+        document.getElementById('officialMsgInput').value = '';
+        showToast('🛡️ Rəsmi elan paylaşıldı!');
+        loadMessages();
+      } catch (e) { showToast('Elan xətası'); }
     });
 
     document.getElementById('authBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
