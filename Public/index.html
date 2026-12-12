@@ -289,11 +289,11 @@
 
         <div class="bg-[#181a30]/90 p-3 rounded-2xl border border-emerald-400/30 space-y-2">
           <div class="flex justify-between items-center">
-            <div class="text-xs font-bold text-emerald-400">💸 Bal Çəkimi (Min: 20,000 Bal = $5)</div>
+            <div class="text-xs font-bold text-emerald-400">💸 Bal Çəkimi (Min: 100,000 Bal = $5)</div>
           </div>
           <div class="flex gap-2">
             <input id="wdCard" type="text" placeholder="M10 və ya Kart nömrəsi" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-emerald-400/30 text-xs text-white" />
-            <input id="wdBeans" type="number" value="20000" min="20000" step="4000" class="w-24 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-emerald-400/30 text-xs text-white" />
+            <input id="wdBeans" type="number" value="100000" min="100000" step="20000" class="w-24 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-emerald-400/30 text-xs text-white" />
           </div>
           <button id="withdrawBtn" class="w-full py-2 rounded-xl bg-emerald-500 text-[#0c1a14] text-xs font-bold">Çəkim Sorğusu Göndər</button>
         </div>
@@ -319,9 +319,9 @@
 
         <h3 class="text-xs font-bold text-purple-100">Rəsmi Satıcıdan Coin Artır</h3>
         <div class="grid grid-cols-3 gap-2">
-          <button data-coins="2000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">2,000 🪙</div><div class="text-[10px] text-purple-200">$1 (Ucuz)</div></button>
-          <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10,000 🪙</div><div class="text-[10px] text-purple-200">$5</div></button>
-          <button data-coins="25000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">25,000 🪙</div><div class="text-[10px] text-purple-200">$10</div></button>
+          <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10K 🪙</div><div class="text-[10px] text-purple-200">$1</div></button>
+          <button data-coins="45000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">45K 🪙</div><div class="text-[10px] text-purple-200">$4.99</div></button>
+          <button data-coins="100000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">100K 🪙</div><div class="text-[10px] text-purple-200">$9.99</div></button>
         </div>
         <h3 class="text-xs font-bold text-purple-100 pt-1">🏆 Top İstifadəçilər (Reytinq)</h3>
         <div id="topUsersList" class="space-y-1.5"></div>
@@ -1248,9 +1248,9 @@
       if (!state.user) { showToast('Əvvəlcə Giriş / Qeydiyyat edin!'); return; }
       const card = document.getElementById('wdCard').value.trim();
       const beans = Number(document.getElementById('wdBeans').value);
-      if (!card || !beans || beans < 20000) { showToast('Minimum 20,000 Bal ($5) və kart yazın!'); return; }
+      if (!card || !beans || beans < 100000) { showToast('Minimum 100,000 Bal ($5) və kart yazın!'); return; }
       if (state.beans < beans) { showToast('Balansınızda kifayət qədər Bal yoxdur!'); return; }
-      const usd = (beans / 4000).toFixed(2);
+      const usd = (beans / 20000).toFixed(2);
       try {
         await sbFetch('/hope_withdrawals', 'POST', { username: state.user.username, beans, usd_amount: Number(usd), payout_info: card, status: 'Gözləyir' });
         state.beans -= beans;
