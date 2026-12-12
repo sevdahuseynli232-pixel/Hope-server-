@@ -140,6 +140,34 @@
           </div>
           <button id="spinWheelBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Fırlat (50 🪙)</button>
         </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-purple-400/30 space-y-1.5">
+            <div class="text-xs font-bold text-amber-300">🎲 Zər Oyunu</div>
+            <div class="text-[10px] text-purple-200">50 🪙 • Qoşa = 250 🪙</div>
+            <button id="diceBtn" class="w-full py-1.5 rounded-xl purple-btn text-[11px] font-bold">Zər At (50 🪙)</button>
+          </div>
+          <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-purple-400/30 space-y-1.5">
+            <div class="text-xs font-bold text-amber-300">🎁 Şans Qutusu</div>
+            <div class="text-[10px] text-purple-200">100 🪙 • 350 🪙-ə qədər</div>
+            <div class="grid grid-cols-3 gap-1">
+              <button class="box-btn py-1.5 rounded-lg gold-btn text-[11px] font-bold" data-box="1">📦1</button>
+              <button class="box-btn py-1.5 rounded-lg gold-btn text-[11px] font-bold" data-box="2">📦2</button>
+              <button class="box-btn py-1.5 rounded-lg gold-btn text-[11px] font-bold" data-box="3">📦3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-purple-950/70 p-3 rounded-2xl border border-emerald-400/30 space-y-2">
+          <div class="flex justify-between items-center">
+            <div class="text-xs font-bold text-emerald-400">💸 Bal Çəkimi (Min: 10,000 Bal = $5)</div>
+          </div>
+          <div class="flex gap-2">
+            <input id="wdCard" type="text" placeholder="M10 və ya Kart nömrəsi" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-emerald-400/30 text-xs text-white" />
+            <input id="wdBeans" type="number" value="10000" min="10000" step="2000" class="w-24 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-emerald-400/30 text-xs text-white" />
+          </div>
+          <button id="withdrawBtn" class="w-full py-2 rounded-xl bg-emerald-500 text-[#0c1a14] text-xs font-bold">Çəkim Sorğusu Göndər</button>
+        </div>
         <div class="bg-gradient-to-r from-amber-500/20 to-purple-900/70 p-3 rounded-2xl border border-amber-400/40 flex items-center justify-between">
           <div>
             <div class="text-xs font-bold text-amber-300">👑 HOPE VIP Üzvlük</div>
@@ -147,6 +175,19 @@
           </div>
           <button id="vipBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Al ($5)</button>
         </div>
+                <div id="adminPanel" class="hidden bg-gradient-to-r from-amber-500/25 to-rose-900/50 p-3 rounded-2xl border border-amber-400/60 space-y-2">
+          <div class="text-xs font-bold text-amber-300">👑 Admin: İstifadəçiyə Coin Göndər</div>
+          <div class="flex gap-2">
+            <input id="adminTargetUser" type="text" placeholder="İstifadəçi adı (məs: Sevinc)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/30 text-xs text-white" />
+            <input id="adminCoinAmt" type="number" placeholder="Coin" class="w-24 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-amber-400/30 text-xs text-white" />
+          </div>
+          <button id="adminSendCoinBtn" class="w-full py-2 rounded-xl gold-btn text-xs font-bold">Balansa Coin Köçür</button>
+          <div class="pt-1 border-t border-amber-400/20">
+            <div class="text-[11px] font-bold text-amber-200 mb-1">💸 Gözləyən Çəkim Sorğuları</div>
+            <div id="adminWithdrawList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
         <h3 class="text-xs font-bold text-purple-100">Rəsmi Satıcıdan Coin Artır</h3>
         <div class="grid grid-cols-3 gap-2">
           <button data-coins="1000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">1,000 🪙</div><div class="text-[10px] text-purple-200">$1</div></button>
@@ -263,9 +304,12 @@
       if (state.user) {
         btn.textContent = '⭐ ' + state.user.username;
         out.classList.remove('hidden');
+        const em = (state.user.email || '').toLowerCase();
+        document.getElementById('adminPanel').classList.toggle('hidden', em !== 'sevdahuseynli232@gmail.com' && em !== 'canelinehmetov@gmail.com');
       } else {
         btn.textContent = '👤 Giriş / Qeyd';
         out.classList.add('hidden');
+        document.getElementById('adminPanel').classList.add('hidden');
       }
       renderWallet();
     }
@@ -287,7 +331,7 @@
       });
       if (tab === 'rooms') renderRooms();
       if (tab === 'agency') loadAgencies();
-      if (tab === 'wallet') { renderWallet(); loadTopUsers(); }
+      if (tab === 'wallet') { renderWallet(); loadTopUsers(); loadWithdrawals(); }
     }
 
     function renderRooms() {
@@ -425,8 +469,78 @@
     document.getElementById('openGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.remove('hidden'));
     document.getElementById('closeGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.add('hidden'));
     document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', () => { const cost = Number(b.dataset.cost); if (state.coins < cost) { showToast('Coin çatmır!'); return; } state.coins -= cost; renderWallet(); syncCoins(); if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: b.dataset.gift, coins: cost }); document.getElementById('giftModal').classList.add('hidden'); }));
-    document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { state.coins += Number(b.dataset.coins); renderWallet(); syncCoins(); showToast('Coin əlavə edildi!'); }));
+    document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { showToast('Coin almaq üçün Admin (Rəsmi Satıcı) ilə əlaqə saxlayın!'); }));
+    document.getElementById('adminSendCoinBtn').addEventListener('click', async () => {
+      const uname = document.getElementById('adminTargetUser').value.trim();
+      const amt = Number(document.getElementById('adminCoinAmt').value);
+      if (!uname || !amt || amt <= 0) { showToast('Ad və düzgün Coin miqdarı yazın!'); return; }
+      try {
+        const rows = await sbFetch('/hope_users?username=eq.' + encodeURIComponent(uname) + '&select=*');
+        if (!rows.length) { showToast('Bu adda istifadəçi tapılmadı!'); return; }
+        const target = rows[0];
+        const newBal = Number(target.coins || 0) + amt;
+        await sbFetch('/hope_users?id=eq.' + target.id, 'PATCH', { coins: newBal });
+        if (state.user && state.user.id === target.id) { state.coins = newBal; renderWallet(); syncCoins(); }
+        document.getElementById('adminTargetUser').value = '';
+        document.getElementById('adminCoinAmt').value = '';
+        showToast('✅ ' + uname + ' hesabına +' + amt.toLocaleString() + ' Coin köçürüldü!');
+        loadTopUsers();
+      } catch (e) { showToast('Köçürmə xətası'); }
+    });
     document.getElementById('vipBtn').addEventListener('click', () => showToast('HOPE VIP aktivləşdirildi!'));
+    document.getElementById('diceBtn').addEventListener('click', () => {
+      if (state.coins < 50) { showToast('50 Coin lazımdır!'); return; }
+      const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
+      const win = (d1 === d2) ? 250 : (d1 + d2 >= 8 ? 100 : 0);
+      state.coins = state.coins - 50 + win;
+      renderWallet(); syncCoins();
+      showToast(`🎲 ${d1} + ${d2} = ${d1 + d2} • ${win > 0 ? '+' + win + ' Coin uddunuz!' : 'Yenidən sınayın!'}`);
+    });
+
+    document.querySelectorAll('.box-btn').forEach(b => b.addEventListener('click', () => {
+      if (state.coins < 100) { showToast('100 Coin lazımdır!'); return; }
+      const prizes = [0, 150, 350].sort(() => Math.random() - 0.5);
+      const win = prizes[Number(b.dataset.box) - 1];
+      state.coins = state.coins - 100 + win;
+      renderWallet(); syncCoins();
+      showToast(win > 0 ? `🎁 Qutudan ${win} Coin çıxdı!` : '🎁 Qutu boş çıxdı!');
+    }));
+
+    document.getElementById('withdrawBtn').addEventListener('click', async () => {
+      if (!state.user) { showToast('Əvvəlcə Giriş / Qeydiyyat edin!'); return; }
+      const card = document.getElementById('wdCard').value.trim();
+      const beans = Number(document.getElementById('wdBeans').value);
+      if (!card || !beans || beans < 10000) { showToast('Minimum 10,000 Bal ($5) və kart yazın!'); return; }
+      if (state.beans < beans) { showToast('Balansınızda kifayət qədər Bal yoxdur!'); return; }
+      const usd = (beans / 2000).toFixed(2);
+      try {
+        await sbFetch('/hope_withdrawals', 'POST', { username: state.user.username, beans, usd_amount: Number(usd), payout_info: card, status: 'Gözləyir' });
+        state.beans -= beans;
+        renderWallet(); await syncCoins();
+        document.getElementById('wdCard').value = '';
+        showToast(`✅ $${usd} çəkim sorğusu göndərildi!`);
+        loadWithdrawals();
+      } catch (e) { showToast('Çəkim cədvəli xətası'); }
+    });
+
+    async function loadWithdrawals() {
+      const box = document.getElementById('adminWithdrawList');
+      if (!box || document.getElementById('adminPanel').classList.contains('hidden')) return;
+      try {
+        const rows = await sbFetch('/hope_withdrawals?select=*&order=created_at.desc&limit=10');
+        box.innerHTML = rows.length ? rows.map(w => `
+          <div class="bg-[#110a22] border border-amber-400/25 rounded-xl p-2 flex justify-between items-center text-[11px]">
+            <div><strong>${w.username}</strong> • $${w.usd_amount}<div class="text-[10px] text-purple-300">${w.payout_info} (${w.status})</div></div>
+            ${w.status === 'Gözləyir' ? `<button onclick="markPaid(${w.id})" class="px-2 py-1 rounded-lg bg-emerald-500 text-black font-bold text-[10px]">Ödədim</button>` : '<span class="text-emerald-400">✓</span>'}
+          </div>
+        `).join('') : '<div class="text-[10px] text-purple-300">Sorğu yoxdur</div>';
+      } catch (e) {}
+    }
+
+    window.markPaid = async (id) => {
+      try { await sbFetch('/hope_withdrawals?id=eq.' + id, 'PATCH', { status: 'Ödənildi' }); showToast('Ödəniş təsdiqləndi!'); loadWithdrawals(); } catch (e) {}
+    };
+
     document.getElementById('spinWheelBtn').addEventListener('click', () => {
       if (state.coins < 50) { showToast('50 Coin lazımdır!'); return; }
       const prizes = [0, 50, 100, 250, 500];
