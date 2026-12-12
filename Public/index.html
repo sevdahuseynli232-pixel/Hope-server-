@@ -40,7 +40,6 @@
 
     <main class="flex-1 overflow-y-auto p-4 pb-24">
 
-      <!-- OTAQLAR -->
       <section id="view-rooms" class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-purple-100">Canlı Səsli Otaqlar</h2>
@@ -55,7 +54,6 @@
         <div id="roomsList" class="space-y-2.5"></div>
       </section>
 
-      <!-- CANLI SƏSLİ OTAQ -->
       <section id="view-room" class="hidden space-y-3">
         <div class="flex items-center justify-between bg-purple-950/70 p-3 rounded-2xl border border-purple-500/25">
           <div class="min-w-0 pr-2">
@@ -89,7 +87,6 @@
         <div id="audios"></div>
       </section>
 
-      <!-- REAL AGENTLİK PANELİ -->
       <section id="view-agency" class="hidden space-y-3">
         <div class="bg-purple-950/70 p-3 rounded-2xl border border-amber-400/25 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -125,7 +122,6 @@
         <div id="agencyHostList" class="space-y-2"></div>
       </section>
 
-      <!-- CÜZDAN, OYUN VƏ REYTİNQ -->
       <section id="view-wallet" class="hidden space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-purple-950/60 p-3 rounded-2xl border border-amber-400/20">
@@ -137,7 +133,6 @@
             <div class="text-lg font-extrabold text-emerald-400" id="walletBeans">52,400</div>
           </div>
         </div>
-
         <div class="bg-gradient-to-r from-violet-900/70 to-amber-500/20 p-3 rounded-2xl border border-amber-400/40 flex items-center justify-between">
           <div>
             <div class="text-xs font-bold text-amber-300">🎰 Bəxt Çarxı (Mini Oyun)</div>
@@ -145,7 +140,6 @@
           </div>
           <button id="spinWheelBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Fırlat (50 🪙)</button>
         </div>
-
         <div class="bg-gradient-to-r from-amber-500/20 to-purple-900/70 p-3 rounded-2xl border border-amber-400/40 flex items-center justify-between">
           <div>
             <div class="text-xs font-bold text-amber-300">👑 HOPE VIP Üzvlük</div>
@@ -153,14 +147,12 @@
           </div>
           <button id="vipBtn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-bold">Al ($5)</button>
         </div>
-
         <h3 class="text-xs font-bold text-purple-100">Rəsmi Satıcıdan Coin Artır</h3>
         <div class="grid grid-cols-3 gap-2">
           <button data-coins="1000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">1,000 🪙</div><div class="text-[10px] text-purple-200">$1</div></button>
           <button data-coins="5000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">5,000 🪙</div><div class="text-[10px] text-purple-200">$5</div></button>
           <button data-coins="10000" class="topup-btn bg-purple-900/60 border border-amber-400/25 rounded-xl p-2.5 text-center"><div class="text-xs font-bold text-amber-300">10,000 🪙</div><div class="text-[10px] text-purple-200">$10</div></button>
         </div>
-
         <h3 class="text-xs font-bold text-purple-100 pt-1">🏆 Top İstifadəçilər (Reytinq)</h3>
         <div id="topUsersList" class="space-y-1.5"></div>
       </section>
@@ -173,11 +165,10 @@
       <button data-tab="wallet" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💰</span><span class="text-[10px] font-semibold">Cüzdan</span></button>
     </nav>
 
-    <!-- Auth Modal -->
     <div id="authModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="text-sm font-bold text-amber-300" id="authTitle">Hope Hesabı</h3>
+          <h3 class="text-sm font-bold text-amber-300">Hope Hesabı</h3>
           <button id="closeAuthBtn" class="text-purple-300 font-bold px-2">✕</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -192,7 +183,6 @@
       </div>
     </div>
 
-    <!-- Gift Modal -->
     <div id="giftModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center p-3">
       <div class="w-full max-w-md bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Hədiyyə Göndər</h3><button id="closeGiftBtn" class="text-purple-300 font-bold px-2">✕</button></div>
@@ -205,7 +195,6 @@
       </div>
     </div>
 
-    <!-- Create Agency Modal -->
     <div id="createAgencyModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Yeni Agentlik Yarat</h3><button id="closeAgencyModalBtn" class="text-purple-300 font-bold px-2">✕</button></div>
@@ -215,7 +204,6 @@
       </div>
     </div>
 
-    <!-- Add Host Modal -->
     <div id="addHostModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
         <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">Agentliyə Host Qoş</h3><button id="closeHostModalBtn" class="text-purple-300 font-bold px-2">✕</button></div>
@@ -299,4 +287,201 @@
       });
       if (tab === 'rooms') renderRooms();
       if (tab === 'agency') loadAgencies();
-      if (tab 
+      if (tab === 'wallet') { renderWallet(); loadTopUsers(); }
+    }
+
+    function renderRooms() {
+      const list = state.activeCat === 'Hamısı' ? state.rooms : state.rooms.filter(r => r.cat === state.activeCat);
+      document.getElementById('roomsList').innerHTML = list.map(r => `
+        <div class="room-item bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer" data-id="${r.id}" data-title="${r.title}">
+          <div><span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-semibold">${r.cat}</span>
+          <div class="text-sm font-bold text-white mt-1">${r.title}</div></div>
+          <span class="px-3 py-1.5 rounded-xl purple-btn text-xs font-semibold">Qoşul</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('.room-item').forEach(el => el.addEventListener('click', () => joinVoiceRoom(el.dataset.id, el.dataset.title)));
+    }
+
+    async function loadTopUsers() {
+      try {
+        const data = await sbFetch('/hope_users?select=username,coins&order=coins.desc&limit=5');
+        document.getElementById('topUsersList').innerHTML = (data && data.length) ? data.map((u, i) => `
+          <div class="bg-purple-950/60 border border-purple-500/25 rounded-xl px-3 py-2 flex justify-between text-xs">
+            <span>#${i + 1} <strong>${u.username}</strong></span>
+            <span class="text-amber-300 font-bold">${Number(u.coins).toLocaleString()} 🪙</span>
+          </div>
+        `).join('') : '<div class="text-[11px] text-purple-300">İlk qeydiyyatdan keçən siz olun!</div>';
+      } catch (e) {}
+    }
+
+    async function loadAgencies() {
+      try {
+        const data = await sbFetch('/agencies?select=*&order=created_at.desc');
+        state.agencies = data || [];
+        const sel = document.getElementById('agencySelect');
+        sel.innerHTML = state.agencies.map(a => `<option value="${a.invite_code}">${a.name} (${a.owner_name})</option>`).join('');
+        if (state.agencies.length) {
+          if (!state.agencies.some(a => a.invite_code === state.selectedCode)) state.selectedCode = state.agencies[0].invite_code;
+          sel.value = state.selectedCode;
+          document.getElementById('currentAgencyCode').textContent = state.selectedCode;
+          await loadHosts(state.selectedCode);
+        }
+      } catch (e) { showToast('Baza bağlantısı xətası'); }
+    }
+
+    async function loadHosts(code) {
+      try {
+        const data = await sbFetch('/agency_hosts?agency_code=eq.' + encodeURIComponent(code) + '&select=*&order=created_at.desc');
+        state.hosts = data || [];
+        document.getElementById('kpiHosts').textContent = state.hosts.length;
+        const totH = state.hosts.reduce((a, h) => a + Number(h.hours || 0), 0);
+        const totComm = state.hosts.reduce((a, h) => a + (Number(h.beans || 0) / 2000) * 0.15, 0);
+        document.getElementById('kpiHours').textContent = totH + 's';
+        document.getElementById('kpiComm').textContent = '$' + totComm.toFixed(1);
+        document.getElementById('agencyHostList').innerHTML = state.hosts.length ? state.hosts.map(h => `
+          <div class="bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3 flex justify-between items-center">
+            <div><div class="text-xs font-bold text-white">${h.host_name}</div><div class="text-[10px] text-purple-300">${Number(h.beans || 0).toLocaleString()} Bal</div></div>
+            <div class="text-right"><div class="text-xs font-bold text-amber-300">${h.hours || 0} saat</div><div class="text-[10px] text-emerald-400">Aktiv</div></div>
+          </div>
+        `).join('') : '<div class="text-center text-xs text-purple-300 py-4">Bu agentlikdə hələ host yoxdur. "+ Host Qoş" basın.</div>';
+      } catch (e) { showToast('Host siyahısı xətası'); }
+    }
+
+    async function joinVoiceRoom(roomId, title) {
+      currentRoom = roomId;
+      document.getElementById('activeRoomTitle').textContent = title || roomId;
+      const userName = state.user ? state.user.username : 'Qonaq';
+      try { if (!localStream) localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { showToast('Mikrofon icazəsi verilmədi'); }
+      socket.emit('join-room', { roomId, userName });
+      switchTab('room');
+      addLog('Sistem', `"${title}" otağına qoşuldunuz. Danışmaq üçün boş yerə toxunun.`);
+    }
+
+    function renderSeats(seats) {
+      const g = document.getElementById('seatsGrid');
+      g.innerHTML = seats.map((s, i) => `
+        <div data-idx="${i}" class="seat-btn bg-purple-950/70 border ${s ? 'border-amber-400 speaking-ring' : 'border-dashed border-purple-400/35'} rounded-2xl p-2 text-center cursor-pointer">
+          <div class="text-lg">${s ? (s.muted ? '🔇' : '🎙️') : '+'}</div>
+          <div class="text-[10px] text-white truncate mt-1">${s ? s.name : 'Yer #' + (i + 1)}</div>
+        </div>
+      `).join('');
+      g.querySelectorAll('.seat-btn').forEach(b => b.addEventListener('click', () => { if (currentRoom) socket.emit('take-seat', { roomId: currentRoom, seatIndex: Number(b.dataset.idx) }); }));
+    }
+
+    function createPC(id) {
+      const pc = new RTCPeerConnection(rtc);
+      if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      pc.ontrack = (e) => {
+        let a = document.getElementById('a-' + id);
+        if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); }
+        a.srcObject = e.streams[0];
+      };
+      pc.onicecandidate = (e) => { if (e.candidate) socket.emit('ice-candidate', { targetId: id, candidate: e.candidate }); };
+      peers[id] = pc; return pc;
+    }
+
+    socket.on('room-state', ({ seats }) => renderSeats(seats));
+    socket.on('seats-updated', renderSeats);
+    socket.on('user-joined', async ({ peerId, name }) => { addLog('Sistem', `${name} otağa qoşuldu.`); const pc = createPC(peerId); const offer = await pc.createOffer(); await pc.setLocalDescription(offer); socket.emit('offer', { targetId: peerId, offer }); });
+    socket.on('offer', async ({ senderId, offer }) => { const pc = createPC(senderId); await pc.setRemoteDescription(new RTCSessionDescription(offer)); const answer = await pc.createAnswer(); await pc.setLocalDescription(answer); socket.emit('answer', { targetId: senderId, answer }); });
+    socket.on('answer', async ({ senderId, answer }) => { if (peers[senderId]) await peers[senderId].setRemoteDescription(new RTCSessionDescription(answer)); });
+    socket.on('ice-candidate', async ({ senderId, candidate }) => { if (peers[senderId]) await peers[senderId].addIceCandidate(new RTCIceCandidate(candidate)); });
+    socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); });
+    socket.on('chat-message', ({ sender, text }) => addLog(sender, text));
+    socket.on('gift-received', ({ sender, giftName, coins }) => { state.pkLeft += coins; updatePkBar(); addLog('🎁', `${sender} ${giftName} (${coins} Coin) göndərdi!`, true); });
+
+    function updatePkBar() {
+      const t = Math.max(1, state.pkLeft + state.pkRight), p = Math.round((state.pkLeft / t) * 100);
+      document.getElementById('pkLeftScore').textContent = state.pkLeft.toLocaleString();
+      document.getElementById('pkRightScore').textContent = state.pkRight.toLocaleString();
+      document.getElementById('pkLeftBar').style.width = p + '%';
+      document.getElementById('pkRightBar').style.width = (100 - p) + '%';
+    }
+
+    function addLog(s, t, g = false) {
+      const b = document.getElementById('roomChatBox'), d = document.createElement('div');
+      if (g) d.className = 'px-2 py-1 rounded bg-amber-500/20 text-amber-200 font-bold';
+      d.textContent = `${s}: ${t}`; b.appendChild(d); b.scrollTop = b.scrollHeight;
+    }
+
+    function renderWallet() {
+      document.getElementById('headerCoins').textContent = state.coins.toLocaleString();
+      document.getElementById('walletCoins').textContent = state.coins.toLocaleString();
+      document.getElementById('walletBeans').textContent = state.beans.toLocaleString();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
+      state.activeCat = b.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(x => { x.className = x === b ? 'cat-btn px-3 py-1 rounded-full gold-btn text-[11px] font-bold shrink-0' : 'cat-btn px-3 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[11px] font-semibold shrink-0'; });
+      renderRooms();
+    }));
+    document.getElementById('coinBadgeBtn').addEventListener('click', () => switchTab('wallet'));
+    document.getElementById('leaveRoomBtn').addEventListener('click', () => switchTab('rooms'));
+    document.getElementById('openCreateRoomBtn').addEventListener('click', () => joinVoiceRoom('otaq-' + Date.now().toString().slice(-3), (state.user ? state.user.username : 'Hope') + ' Otağı'));
+    document.getElementById('micToggleBtn').addEventListener('click', () => { muted = !muted; if (localStream) localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq'; if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted }); });
+    document.getElementById('leaveSeatBtn').addEventListener('click', () => { if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom }); });
+    document.getElementById('sendChatBtn').addEventListener('click', () => { const i = document.getElementById('roomChatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } });
+    document.getElementById('openGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.remove('hidden'));
+    document.getElementById('closeGiftBtn').addEventListener('click', () => document.getElementById('giftModal').classList.add('hidden'));
+    document.querySelectorAll('.gift-send-btn').forEach(b => b.addEventListener('click', () => { const cost = Number(b.dataset.cost); if (state.coins < cost) { showToast('Coin çatmır!'); return; } state.coins -= cost; renderWallet(); syncCoins(); if (currentRoom) socket.emit('send-gift', { roomId: currentRoom, giftName: b.dataset.gift, coins: cost }); document.getElementById('giftModal').classList.add('hidden'); }));
+    document.querySelectorAll('.topup-btn').forEach(b => b.addEventListener('click', () => { state.coins += Number(b.dataset.coins); renderWallet(); syncCoins(); showToast('Coin əlavə edildi!'); }));
+    document.getElementById('vipBtn').addEventListener('click', () => showToast('HOPE VIP aktivləşdirildi!'));
+    document.getElementById('spinWheelBtn').addEventListener('click', () => {
+      if (state.coins < 50) { showToast('50 Coin lazımdır!'); return; }
+      const prizes = [0, 50, 100, 250, 500];
+      const win = prizes[Math.floor(Math.random() * prizes.length)];
+      state.coins = state.coins - 50 + win;
+      renderWallet(); syncCoins();
+      showToast(win > 0 ? `🎉 Təbriklər! ${win} Coin uddunuz!` : 'Bu dəfə şans gətirmədi, yenidən sınayın!');
+    });
+
+    document.getElementById('authBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
+    document.getElementById('closeAuthBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+    document.getElementById('tabLoginBtn').addEventListener('click', () => { authMode = 'login'; document.getElementById('authUser').classList.add('hidden'); document.getElementById('authSubmitBtn').textContent = 'Daxil Ol'; document.getElementById('tabLoginBtn').className = 'py-1.5 rounded-xl gold-btn text-xs font-bold'; document.getElementById('tabRegBtn').className = 'py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold'; });
+    document.getElementById('tabRegBtn').addEventListener('click', () => { authMode = 'register'; document.getElementById('authUser').classList.remove('hidden'); document.getElementById('authSubmitBtn').textContent = 'Qeydiyyatdan Keç'; document.getElementById('tabRegBtn').className = 'py-1.5 rounded-xl gold-btn text-xs font-bold'; document.getElementById('tabLoginBtn').className = 'py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold'; });
+    document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+      const u = document.getElementById('authUser').value.trim(), em = document.getElementById('authEmail').value.trim(), pw = document.getElementById('authPass').value.trim();
+      if (!em || !pw || (authMode === 'register' && !u)) { showToast('Bütün xanaları doldurun!'); return; }
+      try {
+        if (authMode === 'register') {
+          const rows = await sbFetch('/hope_users', 'POST', { username: u, email: em, password: pw, coins: 2500, beans: 0 });
+          state.user = rows[0];
+        } else {
+          const rows = await sbFetch('/hope_users?email=eq.' + encodeURIComponent(em) + '&password=eq.' + encodeURIComponent(pw) + '&select=*');
+          if (!rows.length) { showToast('E-poçt və ya şifrə səhvdir!'); return; }
+          state.user = rows[0];
+        }
+        state.coins = Number(state.user.coins); state.beans = Number(state.user.beans);
+        localStorage.setItem('hope_user', JSON.stringify(state.user));
+        updateAuthUI();
+        document.getElementById('authModal').classList.add('hidden');
+        showToast('Xoş gəldiniz, ' + state.user.username + '!');
+      } catch (e) { showToast('Bu ad və ya e-poçt artıq var!'); }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem('hope_user'); state.user = null; updateAuthUI(); document.getElementById('authModal').classList.add('hidden'); showToast('Hesabdan çıxdınız'); });
+
+    document.getElementById('agencySelect').addEventListener('change', (e) => { state.selectedCode = e.target.value; document.getElementById('currentAgencyCode').textContent = state.selectedCode; loadHosts(state.selectedCode); });
+    document.getElementById('copyCodeBtn').addEventListener('click', () => { navigator.clipboard?.writeText(state.selectedCode); showToast('Kod kopyalandı: ' + state.selectedCode); });
+    document.getElementById('openCreateAgencyBtn').addEventListener('click', () => { document.getElementById('newAgencyOwner').value = state.user ? state.user.username : 'Aysel'; document.getElementById('createAgencyModal').classList.remove('hidden'); });
+    document.getElementById('closeAgencyModalBtn').addEventListener('click', () => document.getElementById('createAgencyModal').classList.add('hidden'));
+    document.getElementById('saveAgencyBtn').addEventListener('click', async () => {
+      const name = document.getElementById('newAgencyName').value.trim(), owner = document.getElementById('newAgencyOwner').value.trim() || 'Rəhbər';
+      if (!name) { showToast('Agentlik adını yazın!'); return; }
+      const code = 'HOPE' + Math.floor(100 + Math.random() * 900);
+      try { await sbFetch('/agencies', 'POST', { name, owner_name: owner, invite_code: code }); state.selectedCode = code; document.getElementById('newAgencyName').value = ''; document.getElementById('createAgencyModal').classList.add('hidden'); showToast('Agentlik yaradıldı! Kod: ' + code); await loadAgencies(); } catch (e) { showToast('Yaratma xətası'); }
+    });
+    document.getElementById('openAddHostBtn').addEventListener('click', () => { document.getElementById('joinAgencyCode').value = state.selectedCode; document.getElementById('addHostModal').classList.remove('hidden'); });
+    document.getElementById('closeHostModalBtn').addEventListener('click', () => document.getElementById('addHostModal').classList.add('hidden'));
+    document.getElementById('saveHostBtn').addEventListener('click', async () => {
+      const hostName = document.getElementById('newHostName').value.trim(), code = document.getElementById('joinAgencyCode').value.trim().toUpperCase();
+      if (!hostName || !code) { showToast('Ad və kod yazın!'); return; }
+      try { await sbFetch('/agency_hosts', 'POST', { agency_code: code, host_name: hostName, hours: 0, beans: 0 }); document.getElementById('newHostName').value = ''; document.getElementById('addHostModal').classList.add('hidden'); showToast(hostName + ' agentliyə qoşuldu!'); state.selectedCode = code; await loadAgencies(); } catch (e) { showToast('Qoşulma xətası'); }
+    });
+
+    updateAuthUI();
+    renderRooms();
+    renderSeats(Array(8).fill(null));
+  </script>
+</body>
+</html>
