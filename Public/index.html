@@ -115,13 +115,18 @@
             <button id="leaveRoomBtn" class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">✕</button>
           </div>
         </div>
-        <div id="liveVideoBox" class="hidden bg-[#0e081d] rounded-2xl p-2 border border-rose-500/40 space-y-2">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-bold text-rose-400">🔴 CANLI VİDEO YAYIN</span>
-            <button id="camToggleBtn" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-purple-400/30 text-[10px] font-bold text-white">📷 Kamera: Açıq</button>
+        <div id="liveVideoBox" class="hidden relative rounded-2xl overflow-hidden border border-rose-400/40 bg-black shadow-2xl">
+          <div class="absolute top-2 left-2 z-10 flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-rose-600/90 text-white text-[10px] font-extrabold animate-pulse">🔴 CANLI</span>
+            <span class="px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold">✨ HD</span>
           </div>
-          <div id="videoGrid" class="grid grid-cols-2 gap-2">
-            <video id="localVideo" autoplay muted playsinline class="w-full h-32 object-cover rounded-xl bg-black border border-amber-400/40"></video>
+          <div class="absolute top-2 right-2 z-10 flex items-center gap-1">
+            <button id="beautyBtn" class="px-2 py-1 rounded-full bg-black/60 border border-amber-300/40 text-[10px] font-bold text-amber-200">✨ Filtr</button>
+            <button id="switchCamBtn" class="px-2 py-1 rounded-full bg-black/60 border border-white/25 text-[10px] font-bold text-white">🔄 Çevir</button>
+            <button id="camToggleBtn" class="px-2 py-1 rounded-full bg-black/60 border border-white/25 text-[10px] font-bold text-white">📷</button>
+          </div>
+          <div id="videoGrid" class="w-full">
+            <video id="localVideo" autoplay muted playsinline class="w-full h-60 object-cover bg-black transition duration-300" style="filter: brightness(1.06) contrast(1.04) saturate(1.1);"></video>
           </div>
         </div>
         <div id="pkBox" class="bg-[#181a30]/90 p-2.5 rounded-2xl border border-amber-400/25 space-y-1.5">
@@ -932,7 +937,7 @@
         if (stream && stream.getVideoTracks().length > 0) {
           document.getElementById('liveVideoBox').classList.remove('hidden');
           let v = document.getElementById('v-' + id);
-          if (!v) { v = document.createElement('video'); v.id = 'v-' + id; v.autoplay = true; v.playsInline = true; v.className = 'w-full h-32 object-cover rounded-xl bg-black border border-purple-400/40'; document.getElementById('videoGrid').appendChild(v); }
+          if (!v) { v = document.createElement('video'); v.id = 'v-' + id; v.autoplay = true; v.playsInline = true; v.className = 'w-full h-56 object-cover rounded-xl bg-black border border-amber-300/35 mt-1.5'; document.getElementById('videoGrid').appendChild(v); }
           v.srcObject = stream;
         } else {
           let a = document.getElementById('a-' + id);
@@ -1060,10 +1065,33 @@
       document.getElementById('createRoomModal').classList.add('hidden');
       joinVoiceRoom(roomId, title, cat, host);
     });
+    let beautyOn = true, camFacing = 'user';
+    document.getElementById('beautyBtn').addEventListener('click', () => {
+      beautyOn = !beautyOn;
+      document.getElementById('localVideo').style.filter = beautyOn ? 'brightness(1.08) contrast(1.04) saturate(1.14)' : 'none';
+      showToast(beautyOn ? '✨ Gözəllik filtri açıldı' : 'Filtr bağlandı');
+    });
+    document.getElementById('switchCamBtn').addEventListener('click', async () => {
+      camFacing = camFacing === 'user' ? 'environment' : 'user';
+      try {
+        const ns = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: camFacing } });
+        if (localStream) localStream.getTracks().forEach(t => t.stop());
+        localStream = ns;
+        document.getElementById('localVideo').srcObject = localStream;
+        Object.values(peers).forEach(pc => {
+          const senders = pc.getSenders();
+          localStream.getTracks().forEach(tr => {
+            const s = senders.find(x => x.track && x.track.kind === tr.kind);
+            if (s) s.replaceTrack(tr);
+          });
+        });
+        showToast(camFacing === 'user' ? '🤳 Ön kamera' : '📷 Arxa kamera');
+      } catch (e) { showToast('Kamera dəyişdirilə bilmədi'); }
+    });
     document.getElementById('camToggleBtn').addEventListener('click', () => {
       camOff = !camOff;
       if (localStream) localStream.getVideoTracks().forEach(t => t.enabled = !camOff);
-      document.getElementById('camToggleBtn').textContent = camOff ? '🚫 Kamera: Bağlı' : '📷 Kamera: Açıq';
+      document.getElementById('camToggleBtn').textContent = camOff ? '🚫' : '📷';
     });
     document.getElementById('roomFollowBtn').addEventListener('click', () => toggleFollow(currentRoomHost, document.getElementById('roomFollowBtn')));
     document.getElementById('threadFollowBtn').addEventListener('click', () => toggleFollow(activeChatPartner, document.getElementById('threadFollowBtn')));
