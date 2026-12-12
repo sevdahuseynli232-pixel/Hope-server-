@@ -624,6 +624,10 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
+    if ('caches' in window && localStorage.getItem('hope_ver') !== 'v12') {
+      localStorage.setItem('hope_ver', 'v12');
+      caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload(true));
+    }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 
     const SB_URL = 'https://mjmvrmqlikynptyriahi.supabase.co/rest/v1';
