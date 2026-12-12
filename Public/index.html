@@ -57,17 +57,30 @@
           <button data-cat="Söhbət" class="cat-btn px-3 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[11px] font-semibold shrink-0">Söhbət</button>
           <button data-cat="Musiqi" class="cat-btn px-3 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[11px] font-semibold shrink-0">Musiqi</button>
           <button data-cat="PK" class="cat-btn px-3 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[11px] font-semibold shrink-0">Oyun & PK</button>
+          <button data-cat="Canlı Yayın" class="cat-btn px-3 py-1 rounded-full bg-purple-900/60 text-purple-200 text-[11px] font-semibold shrink-0">📹 Canlı Yayın</button>
         </div>
         <div id="roomsList" class="space-y-2.5"></div>
       </section>
 
       <section id="view-room" class="hidden space-y-3">
-        <div class="flex items-center justify-between bg-purple-950/70 p-3 rounded-2xl border border-purple-500/25">
-          <div class="min-w-0 pr-2">
+        <div class="flex items-center justify-between bg-purple-950/70 p-3 rounded-2xl border border-purple-500/25 gap-2">
+          <div class="min-w-0">
             <h2 id="activeRoomTitle" class="text-sm font-bold text-white truncate">hope-global</h2>
-            <p class="text-[11px] text-emerald-400">● Canlı WebRTC Səs Bağlantısı</p>
+            <p id="activeRoomMode" class="text-[11px] text-emerald-400">● Canlı WebRTC Səs Bağlantısı</p>
           </div>
-          <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold shrink-0">Otaqlar</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="roomFollowBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">+ Takib Et</button>
+            <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold">Otaqlar</button>
+          </div>
+        </div>
+        <div id="liveVideoBox" class="hidden bg-[#0e081d] rounded-2xl p-2 border border-rose-500/40 space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-bold text-rose-400">🔴 CANLI VİDEO YAYIN</span>
+            <button id="camToggleBtn" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-purple-400/30 text-[10px] font-bold text-white">📷 Kamera: Açıq</button>
+          </div>
+          <div id="videoGrid" class="grid grid-cols-2 gap-2">
+            <video id="localVideo" autoplay muted playsinline class="w-full h-32 object-cover rounded-xl bg-black border border-amber-400/40"></video>
+          </div>
         </div>
         <div class="bg-purple-950/70 p-2.5 rounded-2xl border border-amber-400/25 space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-bold">
@@ -140,9 +153,15 @@
       </section>
 
       <section id="view-wallet" class="hidden space-y-3">
-        <div id="userIdCard" class="hidden bg-purple-950/70 px-3 py-2 rounded-2xl border border-amber-400/30 flex items-center justify-between text-xs">
-          <span>🆔 İstifadəçi ID: <strong id="walletUserId" class="text-amber-300">-</strong></span>
-          <button id="copyIdBtn" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-amber-400/30 text-[10px] font-bold text-amber-300">ID Kopyala</button>
+        <div id="userIdCard" class="hidden bg-purple-950/70 px-3 py-2.5 rounded-2xl border border-amber-400/30 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span>🆔 İstifadəçi ID: <strong id="walletUserId" class="text-amber-300">-</strong></span>
+            <button id="copyIdBtn" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-amber-400/30 text-[10px] font-bold text-amber-300">ID Kopyala</button>
+          </div>
+          <div class="flex gap-4 text-[11px] text-purple-200">
+            <span>👥 Takibçi: <strong id="myFollowersCount" class="text-amber-300">0</strong></span>
+            <span>⭐ Takib: <strong id="myFollowingCount" class="text-emerald-400">0</strong></span>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-purple-950/60 p-3 rounded-2xl border border-amber-400/20">
@@ -220,33 +239,52 @@
       </section>
 
       <section id="view-messages" class="hidden space-y-3">
-        <div class="bg-gradient-to-r from-sky-900/60 to-purple-950/80 p-3 rounded-2xl border border-sky-400/40 space-y-1.5">
+        <div id="chatListView" class="space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-sky-300">🛡️ Hope Rəsmi Sistem <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-[10px]">✓ Rəsmi</span></span>
-            <button id="refreshMsgBtn" class="px-2 py-0.5 rounded-lg bg-purple-900 text-[10px] text-purple-200">Yenilə</button>
+            <h2 class="text-sm font-bold text-purple-100">💬 Söhbətlər</h2>
+            <button id="refreshMsgBtn" class="px-2.5 py-1 rounded-lg bg-purple-900/80 border border-purple-400/30 text-[11px] text-purple-200">🔄 Yenilə</button>
           </div>
-          <div id="officialNoticeBox" class="text-[11px] text-purple-100">Xoş gəldiniz! Hope rəsmi yenilikləri və sistem bildirişləri burada görünəcək.</div>
-        </div>
-
-        <div id="adminOfficialBox" class="hidden bg-purple-950/70 p-3 rounded-2xl border border-sky-400/40 space-y-2">
-          <div class="text-xs font-bold text-sky-300">📢 Admin: Rəsmi Sistem Elanı Paylaş</div>
           <div class="flex gap-2">
-            <input id="officialMsgInput" type="text" placeholder="Rəsmi elan mətni..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-sky-400/30 text-xs text-white" />
-            <button id="sendOfficialBtn" class="px-3 py-1.5 rounded-xl bg-sky-500 text-black text-xs font-bold shrink-0">Paylaş</button>
+            <input id="newChatTarget" type="text" placeholder="Yeni çat: Ad və ya ID (məs: Ruya, 2)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+            <button id="startChatBtn" class="px-3.5 py-2 rounded-xl gold-btn text-xs font-bold shrink-0">+ Yaz</button>
           </div>
+          <div id="chatPartnersList" class="space-y-2"></div>
         </div>
 
-        <div class="bg-purple-950/70 p-3 rounded-2xl border border-amber-400/25 space-y-2">
-          <div class="text-xs font-bold text-amber-300">✉️ Şəxsi Mesaj Göndər (DM)</div>
-          <input id="dmReceiver" type="text" placeholder="Kimə (Ad və ya ID, məs: Aysel və ya 1)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
-          <div class="flex gap-2">
-            <input id="dmText" type="text" placeholder="Mesajınız..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
-            <button id="sendDmBtn" class="px-3.5 py-1.5 rounded-xl gold-btn text-xs font-bold shrink-0">Göndər</button>
+        <div id="chatThreadView" class="hidden flex flex-col h-[70vh]">
+          <div class="flex items-center justify-between bg-purple-950/80 px-3 py-2.5 rounded-2xl border border-purple-500/30 mb-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button id="chatBackBtn" class="px-2 py-1 rounded-lg bg-purple-900 text-xs font-bold text-white">←</button>
+              <div id="threadAvatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-purple-600 flex items-center justify-center text-xs font-extrabold text-[#140b29] shrink-0">H</div>
+              <div class="min-w-0">
+                <div id="threadTitle" class="text-xs font-bold text-white truncate">Söhbət</div>
+                <div id="threadSub" class="text-[10px] text-emerald-400">● Hope Mesaj</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="threadFollowBtn" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[10px] font-bold text-amber-300">+ Takib Et</button>
+              <button id="refreshThreadBtn" class="px-2 py-1 rounded-lg bg-purple-900/70 text-[11px] text-purple-200">🔄</button>
+            </div>
+          </div>
+
+          <div id="chatBubbles" class="flex-1 overflow-y-auto bg-[#0e081d] rounded-2xl p-3 border border-purple-500/20 space-y-2"></div>
+
+          <div id="chatInputBar" class="mt-2 space-y-1.5 shrink-0">
+            <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">😂</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">👏</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">😊</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🌹</button>
+              <button type="button" class="dm-emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">💎</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="threadMsgInput" type="text" placeholder="Mesaj yaz..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0e081d] border border-purple-500/30 text-xs text-white" />
+              <button id="threadSendBtn" class="px-4 py-2 rounded-xl gold-btn text-xs font-bold shrink-0">Göndər</button>
+            </div>
           </div>
         </div>
-
-        <h3 class="text-xs font-bold text-purple-100">💬 Mesajlar</h3>
-        <div id="messagesList" class="space-y-2"></div>
       </section>
     </main>
 
@@ -257,6 +295,20 @@
       <button data-tab="agency" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🏢</span><span class="text-[10px] font-semibold">Agentlik</span></button>
       <button data-tab="wallet" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💰</span><span class="text-[10px] font-semibold">Cüzdan</span></button>
     </nav>
+
+    <div id="createRoomModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center"><h3 class="text-sm font-bold text-amber-300">🎙️ Yeni Otaq / Yayın Aç</h3><button id="closeRoomModalBtn" class="text-purple-300 font-bold px-2">✕</button></div>
+        <input id="newRoomTitle" type="text" placeholder="Otağın adı (məs: Bakı Söhbət)" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white" />
+        <select id="newRoomCat" class="w-full px-3 py-2 rounded-xl bg-[#110a22] border border-purple-400/30 text-xs text-white">
+          <option value="Söhbət">🎙️ Səsli Yayın (Söhbət)</option>
+          <option value="Canlı Yayın">📹 Canlı Video Yayın</option>
+          <option value="Musiqi">🎵 Musiqi Otağı</option>
+          <option value="PK">⚔️ PK Yarışı</option>
+        </select>
+        <button id="confirmCreateRoomBtn" class="w-full py-2.5 rounded-xl gold-btn text-xs font-bold">Yayını Başlat</button>
+      </div>
+    </div>
 
     <div id="authModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
@@ -331,7 +383,8 @@
 
     const socket = typeof io !== 'undefined' ? io() : { on: () => {}, emit: () => {} };
     const peers = {};
-    let localStream = null, currentRoom = '', muted = false, authMode = 'login';
+    let localStream = null, currentRoom = '', currentRoomHost = '', currentRoomIsVideo = false, muted = false, camOff = false, authMode = 'login';
+    let myFollowing = new Set();
     const rtc = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
     const savedUser = JSON.parse(localStorage.getItem('hope_user') || 'null');
@@ -366,13 +419,11 @@
         document.getElementById('userIdCard').classList.remove('hidden');
         document.getElementById('walletUserId').textContent = state.user.id;
         document.getElementById('adminPanel').classList.toggle('hidden', !isAdm);
-        document.getElementById('adminOfficialBox').classList.toggle('hidden', !isAdm);
       } else {
         btn.textContent = '👤 Giriş / Qeyd';
         out.classList.add('hidden');
         document.getElementById('userIdCard').classList.add('hidden');
         document.getElementById('adminPanel').classList.add('hidden');
-        document.getElementById('adminOfficialBox').classList.add('hidden');
       }
       renderWallet();
     }
@@ -398,27 +449,90 @@
       if (tab === 'wallet') { renderWallet(); loadTopUsers(); loadWithdrawals(); }
     }
 
-    function renderRooms() {
+    async function renderRooms() {
+      try {
+        const dbRooms = await sbFetch('/hope_rooms?select=*&order=created_at.desc&limit=20');
+        if (dbRooms && dbRooms.length) {
+          const baseIds = new Set(dbRooms.map(r => r.room_id));
+          state.rooms = [
+            ...dbRooms.map(r => ({ id: r.room_id, title: r.title, cat: r.category, host: r.host_name })),
+            ...state.rooms.filter(r => !baseIds.has(r.id))
+          ];
+        }
+      } catch (e) {}
       const list = state.activeCat === 'Hamısı' ? state.rooms : state.rooms.filter(r => r.cat === state.activeCat);
       document.getElementById('roomsList').innerHTML = list.map(r => `
-        <div class="room-item bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer" data-id="${r.id}" data-title="${r.title}">
-          <div><span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-semibold">${r.cat}</span>
-          <div class="text-sm font-bold text-white mt-1">${r.title}</div></div>
+        <div class="room-item bg-purple-950/60 border ${r.cat === 'Canlı Yayın' ? 'border-rose-500/40' : 'border-purple-500/25'} rounded-2xl p-3.5 flex items-center justify-between cursor-pointer" data-id="${r.id}" data-title="${r.title}" data-cat="${r.cat}" data-host="${r.host || ''}">
+          <div><span class="px-2 py-0.5 rounded-full ${r.cat === 'Canlı Yayın' ? 'bg-rose-500/25 text-rose-300' : 'bg-amber-400/20 text-amber-300'} text-[10px] font-semibold">${r.cat === 'Canlı Yayın' ? '🔴 Canlı Yayın' : r.cat}</span>
+          <div class="text-sm font-bold text-white mt-1">${r.title}</div>
+          ${r.host ? `<div class="text-[10px] text-purple-300 mt-0.5">Host: ${r.host}</div>` : ''}</div>
           <span class="px-3 py-1.5 rounded-xl purple-btn text-xs font-semibold">Qoşul</span>
         </div>
       `).join('');
-      document.querySelectorAll('.room-item').forEach(el => el.addEventListener('click', () => joinVoiceRoom(el.dataset.id, el.dataset.title)));
+      document.querySelectorAll('.room-item').forEach(el => el.addEventListener('click', () => joinVoiceRoom(el.dataset.id, el.dataset.title, el.dataset.cat, el.dataset.host)));
+    }
+
+    async function loadFollows() {
+      if (!state.user) { myFollowing = new Set(); return; }
+      try {
+        const me = encodeURIComponent(state.user.username);
+        const f1 = await sbFetch('/hope_follows?follower=eq.' + me + '&select=following') || [];
+        const f2 = await sbFetch('/hope_follows?following=eq.' + me + '&select=follower') || [];
+        myFollowing = new Set(f1.map(x => x.following));
+        document.getElementById('myFollowingCount').textContent = f1.length;
+        document.getElementById('myFollowersCount').textContent = f2.length;
+      } catch (e) {}
+    }
+
+    async function toggleFollow(targetName, btnEl) {
+      if (!state.user) { showToast('Takib etmək üçün Giriş edin!'); return; }
+      if (!targetName || targetName === state.user.username) return;
+      try {
+        if (myFollowing.has(targetName)) {
+          await sbFetch('/hope_follows?follower=eq.' + encodeURIComponent(state.user.username) + '&following=eq.' + encodeURIComponent(targetName), 'DELETE');
+          myFollowing.delete(targetName);
+          showToast(targetName + ' takibdən çıxarıldı');
+        } else {
+          await sbFetch('/hope_follows', 'POST', { follower: state.user.username, following: targetName });
+          myFollowing.add(targetName);
+          showToast('⭐ ' + targetName + ' takib edildi!');
+        }
+        await loadFollows();
+        if (btnEl) updateFollowBtn(btnEl, targetName);
+        loadTopUsers();
+      } catch (e) { showToast('Takib cədvəli (hope_follows) yaradılmayıb'); }
+    }
+
+    function updateFollowBtn(btn, targetName) {
+      if (!btn || !targetName || (state.user && targetName === state.user.username) || targetName === '__OFFICIAL__') {
+        if (btn) btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      const isF = myFollowing.has(targetName);
+      btn.textContent = isF ? '✓ Takibdə' : '+ Takib Et';
+      btn.className = isF
+        ? 'px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold shrink-0'
+        : 'px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold shrink-0';
     }
 
     async function loadTopUsers() {
       try {
+        await loadFollows();
         const data = await sbFetch('/hope_users?select=id,username,coins&order=coins.desc&limit=5');
-        document.getElementById('topUsersList').innerHTML = (data && data.length) ? data.map((u, i) => `
-          <div class="bg-purple-950/60 border border-purple-500/25 rounded-xl px-3 py-2 flex justify-between text-xs">
-            <span>#${i + 1} <strong>${u.username}</strong> <span class="text-[10px] text-purple-300">(ID: ${u.id})</span></span>
-            <span class="text-amber-300 font-bold">${Number(u.coins).toLocaleString()} 🪙</span>
-          </div>
-        `).join('') : '<div class="text-[11px] text-purple-300">İlk qeydiyyatdan keçən siz olun!</div>';
+        document.getElementById('topUsersList').innerHTML = (data && data.length) ? data.map((u, i) => {
+          const isMe = state.user && state.user.username === u.username;
+          const isF = myFollowing.has(u.username);
+          return `
+          <div class="bg-purple-950/60 border border-purple-500/25 rounded-xl px-3 py-2 flex justify-between items-center text-xs gap-2">
+            <span class="truncate">#${i + 1} <strong>${u.username}</strong> <span class="text-[10px] text-purple-300">(ID: ${u.id})</span></span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-amber-300 font-bold">${Number(u.coins).toLocaleString()} 🪙</span>
+              ${!isMe ? `<button data-fname="${u.username}" class="top-follow-btn px-2 py-0.5 rounded-lg ${isF ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300'} text-[10px] font-bold">${isF ? '✓ Takibdə' : '+ Takib'}</button>` : ''}
+            </div>
+          </div>`;
+        }).join('') : '<div class="text-[11px] text-purple-300">İlk qeydiyyatdan keçən siz olun!</div>';
+        document.querySelectorAll('.top-follow-btn').forEach(b => b.addEventListener('click', () => toggleFollow(b.dataset.fname, b)));
       } catch (e) {}
     }
 
@@ -455,14 +569,26 @@
       } catch (e) { showToast('Host siyahısı xətası'); }
     }
 
-    async function joinVoiceRoom(roomId, title) {
+    async function joinVoiceRoom(roomId, title, cat = 'Söhbət', host = '') {
       currentRoom = roomId;
+      currentRoomHost = host;
+      currentRoomIsVideo = (cat === 'Canlı Yayın');
       document.getElementById('activeRoomTitle').textContent = title || roomId;
+      document.getElementById('activeRoomMode').textContent = currentRoomIsVideo ? '🔴 Canlı Video & Səs Yayını' : '● Canlı WebRTC Səs Bağlantısı';
+      document.getElementById('liveVideoBox').classList.toggle('hidden', !currentRoomIsVideo);
+      updateFollowBtn(document.getElementById('roomFollowBtn'), host);
       const userName = state.user ? state.user.username : 'Qonaq';
-      try { if (!localStream) localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { showToast('Mikrofon icazəsi verilmədi'); }
+      try {
+        if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+        localStream = await navigator.mediaDevices.getUserMedia(currentRoomIsVideo ? { audio: true, video: { facingMode: 'user' } } : { audio: true });
+        if (currentRoomIsVideo) document.getElementById('localVideo').srcObject = localStream;
+      } catch (e) {
+        try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); showToast('Kamera açılmadı, yalnız səs aktivdir'); }
+        catch (e2) { showToast('Mikrofon icazəsi verilmədi'); }
+      }
       socket.emit('join-room', { roomId, userName });
       switchTab('room');
-      addLog('Sistem', `"${title}" otağına qoşuldunuz. Danışmaq üçün boş yerə toxunun.`);
+      addLog('Sistem', `"${title}" otağına qoşuldunuz.`);
     }
 
     function renderSeats(seats) {
@@ -480,9 +606,17 @@
       const pc = new RTCPeerConnection(rtc);
       if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
       pc.ontrack = (e) => {
-        let a = document.getElementById('a-' + id);
-        if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); }
-        a.srcObject = e.streams[0];
+        const stream = e.streams[0];
+        if (stream && stream.getVideoTracks().length > 0) {
+          document.getElementById('liveVideoBox').classList.remove('hidden');
+          let v = document.getElementById('v-' + id);
+          if (!v) { v = document.createElement('video'); v.id = 'v-' + id; v.autoplay = true; v.playsInline = true; v.className = 'w-full h-32 object-cover rounded-xl bg-black border border-purple-400/40'; document.getElementById('videoGrid').appendChild(v); }
+          v.srcObject = stream;
+        } else {
+          let a = document.getElementById('a-' + id);
+          if (!a) { a = document.createElement('audio'); a.id = 'a-' + id; a.autoplay = true; a.playsInline = true; document.getElementById('audios').appendChild(a); }
+          a.srcObject = stream;
+        }
       };
       pc.onicecandidate = (e) => { if (e.candidate) socket.emit('ice-candidate', { targetId: id, candidate: e.candidate }); };
       peers[id] = pc; return pc;
@@ -494,7 +628,7 @@
     socket.on('offer', async ({ senderId, offer }) => { const pc = createPC(senderId); await pc.setRemoteDescription(new RTCSessionDescription(offer)); const answer = await pc.createAnswer(); await pc.setLocalDescription(answer); socket.emit('answer', { targetId: senderId, answer }); });
     socket.on('answer', async ({ senderId, answer }) => { if (peers[senderId]) await peers[senderId].setRemoteDescription(new RTCSessionDescription(answer)); });
     socket.on('ice-candidate', async ({ senderId, candidate }) => { if (peers[senderId]) await peers[senderId].addIceCandidate(new RTCIceCandidate(candidate)); });
-    socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); });
+    socket.on('user-left', (id) => { if (peers[id]) { peers[id].close(); delete peers[id]; } const el = document.getElementById('a-' + id); if (el) el.remove(); const vel = document.getElementById('v-' + id); if (vel) vel.remove(); });
     socket.on('chat-message', ({ sender, text }) => addLog(sender, text));
     function showGiftBanner(emoji, text) {
       const b = document.getElementById('giftBanner');
@@ -543,7 +677,29 @@
     }));
     document.getElementById('coinBadgeBtn').addEventListener('click', () => switchTab('wallet'));
     document.getElementById('leaveRoomBtn').addEventListener('click', () => switchTab('rooms'));
-    document.getElementById('openCreateRoomBtn').addEventListener('click', () => joinVoiceRoom('otaq-' + Date.now().toString().slice(-3), (state.user ? state.user.username : 'Hope') + ' Otağı'));
+    document.getElementById('openCreateRoomBtn').addEventListener('click', () => {
+      document.getElementById('newRoomTitle').value = (state.user ? state.user.username : 'Hope') + ' Otağı';
+      document.getElementById('createRoomModal').classList.remove('hidden');
+    });
+    document.getElementById('closeRoomModalBtn').addEventListener('click', () => document.getElementById('createRoomModal').classList.add('hidden'));
+    document.getElementById('confirmCreateRoomBtn').addEventListener('click', async () => {
+      const title = document.getElementById('newRoomTitle').value.trim();
+      const cat = document.getElementById('newRoomCat').value;
+      if (!title) { showToast('Otaq adını yazın!'); return; }
+      const roomId = 'otaq-' + Date.now().toString().slice(-5);
+      const host = state.user ? state.user.username : 'Qonaq';
+      try { await sbFetch('/hope_rooms', 'POST', { room_id: roomId, title, category: cat, host_name: host }); } catch (e) {}
+      state.rooms.unshift({ id: roomId, title, cat, host });
+      document.getElementById('createRoomModal').classList.add('hidden');
+      joinVoiceRoom(roomId, title, cat, host);
+    });
+    document.getElementById('camToggleBtn').addEventListener('click', () => {
+      camOff = !camOff;
+      if (localStream) localStream.getVideoTracks().forEach(t => t.enabled = !camOff);
+      document.getElementById('camToggleBtn').textContent = camOff ? '🚫 Kamera: Bağlı' : '📷 Kamera: Açıq';
+    });
+    document.getElementById('roomFollowBtn').addEventListener('click', () => toggleFollow(currentRoomHost, document.getElementById('roomFollowBtn')));
+    document.getElementById('threadFollowBtn').addEventListener('click', () => toggleFollow(activeChatPartner, document.getElementById('threadFollowBtn')));
     document.getElementById('micToggleBtn').addEventListener('click', () => { muted = !muted; if (localStream) localStream.getAudioTracks()[0].enabled = !muted; document.getElementById('micToggleBtn').textContent = muted ? '🔇 Mik: Bağlı' : '🎙️ Mik: Açıq'; if (currentRoom) socket.emit('toggle-mute', { roomId: currentRoom, muted }); });
     document.getElementById('leaveSeatBtn').addEventListener('click', () => { if (currentRoom) socket.emit('leave-seat', { roomId: currentRoom }); });
     document.getElementById('sendChatBtn').addEventListener('click', () => { const i = document.getElementById('roomChatInput'); if (i.value.trim() && currentRoom) { socket.emit('chat-message', { roomId: currentRoom, text: i.value }); i.value = ''; } });
@@ -668,57 +824,160 @@
       showToast(win > 0 ? `🎉 Təbriklər! ${win} Coin uddunuz!` : 'Bu dəfə şans gətirmədi, yenidən sınayın!');
     });
 
+    let allMessages = [], activeChatPartner = null;
+
+    function isAdminUser() {
+      const em = (state.user?.email || '').toLowerCase();
+      return em === 'sevdahuseynli232@gmail.com' || em === 'canelinehmetov@gmail.com';
+    }
+
     async function loadMessages() {
-      const box = document.getElementById('messagesList');
+      const box = document.getElementById('chatPartnersList');
       try {
         const u = state.user ? encodeURIComponent(state.user.username) : '';
         const filter = u ? `or=(receiver.eq.ALL,receiver.eq.${u},sender.eq.${u})` : 'receiver.eq.ALL';
-        const rows = await sbFetch('/hope_messages?' + filter + '&select=*&order=created_at.desc&limit=30');
-        const off = (rows || []).find(m => m.is_official);
-        if (off) document.getElementById('officialNoticeBox').textContent = off.text;
-        box.innerHTML = (rows && rows.length) ? rows.map(m => `
-          <div class="bg-purple-950/60 border ${m.is_official ? 'border-sky-400/50' : 'border-purple-500/25'} rounded-2xl p-2.5 text-xs space-y-1">
-            <div class="flex justify-between items-center">
-              <span class="font-bold ${m.is_official ? 'text-sky-300' : 'text-amber-300'}">${m.is_official ? '🛡️ ' + m.sender + ' ✓ Rəsmi' : m.sender + ' → ' + m.receiver}</span>
-              <span class="text-[10px] text-purple-300">${new Date(m.created_at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' })}</span>
-            </div>
-            <div class="text-purple-100">${m.text}</div>
-          </div>
-        `).join('') : '<div class="text-xs text-purple-300 text-center py-3">Hələ mesaj yoxdur.</div>';
-      } catch (e) { box.innerHTML = '<div class="text-xs text-rose-300">Mesaj cədvəli (hope_messages) hələ yaradılmayıb.</div>'; }
+        allMessages = await sbFetch('/hope_messages?' + filter + '&select=*&order=created_at.desc&limit=100') || [];
+        renderChatList();
+        if (activeChatPartner) renderChatThread();
+      } catch (e) {
+        box.innerHTML = '<div class="text-xs text-rose-300">Mesajlar yüklənmədi.</div>';
+      }
     }
 
+    function renderChatList() {
+      const box = document.getElementById('chatPartnersList');
+      const me = state.user ? state.user.username : '';
+      const offMsgs = allMessages.filter(m => m.is_official);
+      const lastOff = offMsgs[0];
+      const offTime = lastOff ? new Date(lastOff.created_at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }) : '';
+      let htmlList = `
+        <div data-partner="__OFFICIAL__" class="chat-row bg-gradient-to-r from-sky-900/50 to-purple-950/80 border border-sky-400/40 rounded-2xl p-3 flex items-center gap-3 cursor-pointer">
+          <div class="w-10 h-10 rounded-full bg-sky-500/25 border border-sky-400/50 flex items-center justify-center text-base shrink-0">🛡️</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-sky-300">Hope Rəsmi Sistem <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-[9px]">✓ Rəsmi</span></span>
+              <span class="text-[10px] text-purple-300">${offTime}</span>
+            </div>
+            <div class="text-[11px] text-purple-200 truncate mt-0.5">${lastOff ? lastOff.text : 'Rəsmi sistem bildirişləri'}</div>
+          </div>
+        </div>`;
+
+      const partners = new Map();
+      allMessages.filter(m => !m.is_official).forEach(m => {
+        const other = m.sender === me ? m.receiver : m.sender;
+        if (other && !partners.has(other)) partners.set(other, m);
+      });
+
+      partners.forEach((m, name) => {
+        const t = new Date(m.created_at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+        const prefix = m.sender === me ? 'Siz: ' : '';
+        htmlList += `
+          <div data-partner="${name}" class="chat-row bg-purple-950/60 border border-purple-500/25 rounded-2xl p-3 flex items-center gap-3 cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-purple-600 flex items-center justify-center text-sm font-extrabold text-[#140b29] shrink-0">${name.charAt(0).toUpperCase()}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-white truncate">${name}</span>
+                <span class="text-[10px] text-purple-300">${t}</span>
+              </div>
+              <div class="text-[11px] text-purple-200 truncate mt-0.5">${prefix}${m.text}</div>
+            </div>
+          </div>`;
+      });
+
+      if (!partners.size) {
+        htmlList += '<div class="text-[11px] text-purple-300 text-center py-3">Şəxsi söhbət yoxdur. Yuxarıdan ad və ya ID yazıb başlayın!</div>';
+      }
+      box.innerHTML = htmlList;
+      box.querySelectorAll('.chat-row').forEach(el => el.addEventListener('click', () => openChatThread(el.dataset.partner)));
+    }
+
+    function openChatThread(partner) {
+      activeChatPartner = partner;
+      document.getElementById('chatListView').classList.add('hidden');
+      document.getElementById('chatThreadView').classList.remove('hidden');
+      const isOff = partner === '__OFFICIAL__';
+      document.getElementById('threadAvatar').textContent = isOff ? '🛡️' : partner.charAt(0).toUpperCase();
+      document.getElementById('threadTitle').innerHTML = isOff ? 'Hope Rəsmi Sistem <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 text-[9px]">✓ Rəsmi</span>' : partner;
+      document.getElementById('threadSub').textContent = isOff ? 'Rəsmi Elanlar' : '● Şəxsi Söhbət';
+      document.getElementById('chatInputBar').classList.toggle('hidden', isOff && !isAdminUser());
+      updateFollowBtn(document.getElementById('threadFollowBtn'), partner);
+      renderChatThread();
+    }
+
+    function renderChatThread() {
+      const box = document.getElementById('chatBubbles');
+      const me = state.user ? state.user.username : '';
+      const isOff = activeChatPartner === '__OFFICIAL__';
+      const msgs = allMessages
+        .filter(m => isOff ? m.is_official : (!m.is_official && ((m.sender === me && m.receiver === activeChatPartner) || (m.sender === activeChatPartner && m.receiver === me))))
+        .slice()
+        .reverse();
+
+      box.innerHTML = msgs.length ? msgs.map(m => {
+        const mine = !isOff && m.sender === me;
+        const t = new Date(m.created_at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+        if (isOff) {
+          return `<div class="max-w-[88%] bg-sky-950/70 border border-sky-400/40 rounded-2xl rounded-tl-sm px-3 py-2 text-xs space-y-1">
+            <div class="text-[10px] font-bold text-sky-300">🛡️ ${m.sender} ✓ Rəsmi</div>
+            <div class="text-white">${m.text}</div>
+            <div class="text-[9px] text-purple-300 text-right">${t}</div>
+          </div>`;
+        }
+        return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[80%] ${mine ? 'bg-gradient-to-br from-violet-600 to-purple-800 rounded-2xl rounded-tr-sm' : 'bg-[#1c1238] border border-purple-500/30 rounded-2xl rounded-tl-sm'} px-3 py-2 text-xs">
+            <div class="text-white break-words">${m.text}</div>
+            <div class="text-[9px] text-purple-200/80 text-right mt-0.5">${t}</div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="text-xs text-purple-300 text-center py-6">Söhbətə başlamaq üçün aşağıdan mesaj yazın!</div>';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('chatBackBtn').addEventListener('click', () => {
+      activeChatPartner = null;
+      document.getElementById('chatThreadView').classList.add('hidden');
+      document.getElementById('chatListView').classList.remove('hidden');
+      loadMessages();
+    });
     document.getElementById('refreshMsgBtn').addEventListener('click', loadMessages);
+    document.getElementById('refreshThreadBtn').addEventListener('click', loadMessages);
     document.getElementById('copyIdBtn').addEventListener('click', () => {
       if (state.user) { navigator.clipboard?.writeText(String(state.user.id)); showToast('ID kopyalandı: ' + state.user.id); }
     });
-    document.getElementById('sendDmBtn').addEventListener('click', async () => {
+    document.querySelectorAll('.dm-emoji-btn').forEach(b => b.addEventListener('click', () => {
+      const inp = document.getElementById('threadMsgInput');
+      inp.value += b.textContent;
+      inp.focus();
+    }));
+    document.getElementById('startChatBtn').addEventListener('click', async () => {
       if (!state.user) { showToast('Mesaj yazmaq üçün Giriş edin!'); return; }
-      let receiver = document.getElementById('dmReceiver').value.trim();
-      const text = document.getElementById('dmText').value.trim();
-      if (!receiver || !text) { showToast('Ad/ID və mesaj yazın!'); return; }
-      try {
-        if (/^\d+$/.test(receiver)) {
-          const r = await sbFetch('/hope_users?id=eq.' + receiver + '&select=username');
+      let target = document.getElementById('newChatTarget').value.trim();
+      if (!target) { showToast('Ad və ya ID yazın!'); return; }
+      if (/^\d+$/.test(target)) {
+        try {
+          const r = await sbFetch('/hope_users?id=eq.' + target + '&select=username');
           if (!r.length) { showToast('Bu ID ilə istifadəçi tapılmadı!'); return; }
-          receiver = r[0].username;
-        }
-        await sbFetch('/hope_messages', 'POST', { sender: state.user.username, receiver, text, is_official: false });
-        document.getElementById('dmText').value = '';
-        showToast('✉️ Mesaj göndərildi!');
-        loadMessages();
-      } catch (e) { showToast('Mesaj göndərmə xətası'); }
+          target = r[0].username;
+        } catch (e) { showToast('Axtarış xətası'); return; }
+      }
+      document.getElementById('newChatTarget').value = '';
+      openChatThread(target);
     });
-    document.getElementById('sendOfficialBtn').addEventListener('click', async () => {
-      if (!state.user) return;
-      const text = document.getElementById('officialMsgInput').value.trim();
-      if (!text) { showToast('Elan mətnini yazın!'); return; }
+    document.getElementById('threadSendBtn').addEventListener('click', async () => {
+      if (!state.user) { showToast('Giriş edin!'); return; }
+      const text = document.getElementById('threadMsgInput').value.trim();
+      if (!text || !activeChatPartner) return;
+      const isOff = activeChatPartner === '__OFFICIAL__';
       try {
-        await sbFetch('/hope_messages', 'POST', { sender: state.user.username, receiver: 'ALL', text, is_official: true });
-        document.getElementById('officialMsgInput').value = '';
-        showToast('🛡️ Rəsmi elan paylaşıldı!');
-        loadMessages();
-      } catch (e) { showToast('Elan xətası'); }
+        await sbFetch('/hope_messages', 'POST', {
+          sender: state.user.username,
+          receiver: isOff ? 'ALL' : activeChatPartner,
+          text,
+          is_official: isOff
+        });
+        document.getElementById('threadMsgInput').value = '';
+        await loadMessages();
+      } catch (e) { showToast('Mesaj göndərmə xətası'); }
     });
 
     document.getElementById('authBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
