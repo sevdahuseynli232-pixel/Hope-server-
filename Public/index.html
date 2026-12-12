@@ -205,6 +205,22 @@
           </div>
         </div>
 
+        <div class="bg-gradient-to-r from-emerald-950/80 to-amber-500/20 p-3 rounded-2xl border border-emerald-400/45 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-emerald-300">🀄 Mahjong Oyunu (3x Qazanc)</div>
+            <div class="text-[10px] text-purple-200">30 saniyədə 8 cütü tap • ✨ Şanslı Daş bonusu + 3x ud!</div>
+          </div>
+          <button id="openMahjongBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-[#0c1a14] text-xs font-extrabold shrink-0">Oyna</button>
+        </div>
+
+        <div class="bg-gradient-to-r from-amber-600/30 to-rose-900/50 p-3 rounded-2xl border border-amber-400/50 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-amber-300">🎰 Lucky 77 (77x Cekpot)</div>
+            <div class="text-[10px] text-purple-200">Üç 7️⃣ tutdur • 77 qat Coin qazan!</div>
+          </div>
+          <button id="openLucky77Btn" class="px-3 py-1.5 rounded-xl gold-btn text-xs font-extrabold shrink-0">Oyna</button>
+        </div>
+
         <div class="bg-purple-950/70 p-3 rounded-2xl border border-emerald-400/30 space-y-2">
           <div class="flex justify-between items-center">
             <div class="text-xs font-bold text-emerald-400">💸 Bal Çəkimi (Min: 10,000 Bal = $5)</div>
@@ -302,6 +318,47 @@
       <button data-tab="agency" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">🏢</span><span class="text-[10px] font-semibold">Agentlik</span></button>
       <button data-tab="wallet" class="nav-btn flex flex-col items-center text-purple-300/70"><span class="text-lg">💰</span><span class="text-[10px] font-semibold">Cüzdan</span></button>
     </nav>
+
+    <div id="lucky77Modal" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-3">
+      <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/60 rounded-2xl p-4 space-y-3 text-center">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-amber-300">🎰 Lucky 77</h3>
+          <button id="closeLucky77Btn" class="text-purple-300 font-bold px-2">✕</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 bg-[#110a22] p-3 rounded-2xl border border-amber-400/30">
+          <div id="l77r1" class="h-16 rounded-xl bg-purple-950 border border-amber-400/40 flex items-center justify-center text-3xl">7️⃣</div>
+          <div id="l77r2" class="h-16 rounded-xl bg-purple-950 border border-amber-400/40 flex items-center justify-center text-3xl">7️⃣</div>
+          <div id="l77r3" class="h-16 rounded-xl bg-purple-950 border border-amber-400/40 flex items-center justify-center text-3xl">7️⃣</div>
+        </div>
+        <div id="l77Result" class="text-xs font-bold text-emerald-300 min-h-[18px]">7️⃣7️⃣7️⃣ = 77x • 3 eyni = 10x • İki 7️⃣ = 3x</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-bet="10" class="l77-bet-btn py-1.5 rounded-xl gold-btn text-xs font-bold">10 🪙</button>
+          <button data-bet="50" class="l77-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">50 🪙</button>
+          <button data-bet="100" class="l77-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">100 🪙</button>
+        </div>
+        <button id="l77SpinBtn" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🎰 Fırlat (Lucky 77)</button>
+      </div>
+    </div>
+
+    <div id="mahjongModal" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-3">
+      <div class="w-full max-w-sm bg-[#1b1132] border border-emerald-400/50 rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-emerald-300">🀄 Hope Mahjong</h3>
+          <button id="closeMahjongBtn" class="text-purple-300 font-bold px-2">✕</button>
+        </div>
+        <div class="flex items-center justify-between text-xs bg-[#110a22] px-3 py-2 rounded-xl border border-purple-500/25">
+          <span>⏱️ Vaxt: <strong id="mjTimer" class="text-amber-300">30s</strong></span>
+          <span>Cütlər: <strong id="mjPairs" class="text-emerald-400">0/8</strong></span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-bet="10" class="mj-bet-btn py-1.5 rounded-xl gold-btn text-xs font-bold">10 🪙</button>
+          <button data-bet="50" class="mj-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">50 🪙</button>
+          <button data-bet="100" class="mj-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold">100 🪙</button>
+        </div>
+        <div id="mjGrid" class="grid grid-cols-4 gap-2"></div>
+        <button id="mjStartBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 text-[#0c1a14] text-xs font-extrabold">Oyuna Başla (3x Ud!)</button>
+      </div>
+    </div>
 
     <div id="createRoomModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-[#1b1132] border border-amber-400/40 rounded-2xl p-4 space-y-3">
@@ -1077,7 +1134,157 @@
         }
         state.coins = Number(state.user.coins); state.beans = Number(state.user.beans);
         localStorage.setItem('hope_user', JSON.stringify(state.user));
-        updateAuthUI();
+        let mjBet = 10, mjTimerId = null, mjSec = 30, mjMatched = 0, mjFirst = null, mjTiles = [], mjPlaying = false;
+    const MJ_SYMS = ['🀄', '🀅', '🀆', '🀇', '🀈', '🀉', '🀊', '🀋'];
+
+    let mjLuckySym = '🀄';
+    function renderMjBoard(locked = false) {
+      const g = document.getElementById('mjGrid');
+      g.innerHTML = mjTiles.map((t, i) => {
+        const isL = !t.done && t.sym === mjLuckySym;
+        return `
+        <button data-idx="${i}" ${t.done || locked ? 'disabled' : ''} class="mj-tile relative h-14 rounded-xl border text-2xl font-bold flex items-center justify-center transition ${t.done ? 'bg-emerald-900/30 border-emerald-500/30 opacity-30' : (mjFirst === i ? 'bg-amber-300 text-[#140b29] border-white scale-105' : (isL ? 'bg-gradient-to-br from-amber-200 to-yellow-400 text-[#140b29] border-amber-200 shadow-lg' : 'bg-[#f5eedc] text-[#1f1235] border-amber-500/60 shadow'))}">
+          ${t.sym}${isL ? '<span class="absolute top-0.5 right-1 text-[9px]">✨</span>' : ''}
+        </button>`;
+      }).join('');
+      if (!locked) {
+        g.querySelectorAll('.mj-tile').forEach(b => b.addEventListener('click', () => onMjTileClick(Number(b.dataset.idx))));
+      }
+    }
+
+    function stopMjGame() {
+      mjPlaying = false;
+      if (mjTimerId) { clearInterval(mjTimerId); mjTimerId = null; }
+    }
+
+    async function onMjTileClick(idx) {
+      if (!mjPlaying || mjTiles[idx].done || mjFirst === idx) return;
+      if (mjFirst === null) {
+        mjFirst = idx;
+        renderMjBoard();
+        return;
+      }
+      const prev = mjFirst;
+      mjFirst = null;
+      if (mjTiles[prev].sym === mjTiles[idx].sym) {
+        mjTiles[prev].done = true;
+        mjTiles[idx].done = true;
+        mjMatched++;
+        document.getElementById('mjPairs').textContent = mjMatched + '/8';
+        if (mjTiles[idx].sym === mjLuckySym) {
+          const bonus = mjBet * 2;
+          state.coins += bonus;
+          renderWallet();
+          await syncCoins();
+          showToast(`✨ Şanslı Daş tapıldı! +${bonus} 🪙 bonus!`);
+        }
+        renderMjBoard();
+        if (mjMatched === 8) {
+          stopMjGame();
+          const win = mjBet * 3;
+          state.coins += win;
+          renderWallet();
+          await syncCoins();
+          showToast(`🀄 Təbriklər! Mahjong-da +${win} 🪙 uddunuz!`);
+          document.getElementById('mjStartBtn').textContent = 'Yenidən Oyna (3x Ud!)';
+        }
+      } else {
+        renderMjBoard();
+      }
+    }
+
+    document.getElementById('openMahjongBtn').addEventListener('click', () => {
+      mjTiles = [...MJ_SYMS, ...MJ_SYMS].map(sym => ({ sym, done: false }));
+      document.getElementById('mjTimer').textContent = '30s';
+      document.getElementById('mjPairs').textContent = '0/8';
+      renderMjBoard(true);
+      document.getElementById('mahjongModal').classList.remove('hidden');
+    });
+    document.getElementById('closeMahjongBtn').addEventListener('click', () => {
+      stopMjGame();
+      document.getElementById('mahjongModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.mj-bet-btn').forEach(b => b.addEventListener('click', () => {
+      if (mjPlaying) return;
+      mjBet = Number(b.dataset.bet);
+      document.querySelectorAll('.mj-bet-btn').forEach(x => {
+        x.className = x === b ? 'mj-bet-btn py-1.5 rounded-xl gold-btn text-xs font-bold' : 'mj-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold';
+      });
+    }));
+    document.getElementById('mjStartBtn').addEventListener('click', async () => {
+      if (mjPlaying) return;
+      if (state.coins < mjBet) { showToast(`Coin çatmır! (${mjBet} 🪙 lazımdır)`); return; }
+      state.coins -= mjBet;
+      renderWallet();
+      await syncCoins();
+      mjLuckySym = MJ_SYMS[Math.floor(Math.random() * MJ_SYMS.length)];
+      mjTiles = [...MJ_SYMS, ...MJ_SYMS].sort(() => Math.random() - 0.5).map(sym => ({ sym, done: false }));
+      mjMatched = 0; mjFirst = null; mjSec = 30; mjPlaying = true;
+      document.getElementById('mjPairs').textContent = '0/8';
+      document.getElementById('mjTimer').textContent = '30s';
+      document.getElementById('mjStartBtn').textContent = 'Oyun Davam Edir...';
+      renderMjBoard(false);
+      mjTimerId = setInterval(() => {
+        mjSec--;
+        document.getElementById('mjTimer').textContent = mjSec + 's';
+        if (mjSec <= 0) {
+          stopMjGame();
+          renderMjBoard(true);
+          document.getElementById('mjStartBtn').textContent = 'Yenidən Oyna (3x Ud!)';
+          showToast('⏱️ Vaxt bitdi! Yenidən sınayın.');
+        }
+      }, 1000);
+    });
+
+    let l77Bet = 10, l77Spinning = false;
+    const L77_SYMS = ['7️⃣', '💎', '⭐', '🔔', '🍒', '🍋'];
+
+    document.getElementById('openLucky77Btn').addEventListener('click', () => document.getElementById('lucky77Modal').classList.remove('hidden'));
+    document.getElementById('closeLucky77Btn').addEventListener('click', () => document.getElementById('lucky77Modal').classList.add('hidden'));
+    document.querySelectorAll('.l77-bet-btn').forEach(b => b.addEventListener('click', () => {
+      if (l77Spinning) return;
+      l77Bet = Number(b.dataset.bet);
+      document.querySelectorAll('.l77-bet-btn').forEach(x => {
+        x.className = x === b ? 'l77-bet-btn py-1.5 rounded-xl gold-btn text-xs font-bold' : 'l77-bet-btn py-1.5 rounded-xl bg-purple-900/70 text-purple-200 text-xs font-bold';
+      });
+    }));
+    document.getElementById('l77SpinBtn').addEventListener('click', async () => {
+      if (l77Spinning) return;
+      if (state.coins < l77Bet) { showToast(`Coin çatmır! (${l77Bet} 🪙 lazımdır)`); return; }
+      l77Spinning = true;
+      state.coins -= l77Bet;
+      renderWallet();
+      document.getElementById('l77Result').textContent = 'Fırlanır...';
+      const spinAnim = setInterval(() => {
+        ['l77r1', 'l77r2', 'l77r3'].forEach(id => document.getElementById(id).textContent = L77_SYMS[Math.floor(Math.random() * L77_SYMS.length)]);
+      }, 75);
+      setTimeout(async () => {
+        clearInterval(spinAnim);
+        const pick = () => {
+          const r = Math.random();
+          if (r < 0.14) return '7️⃣';
+          return L77_SYMS[1 + Math.floor(Math.random() * (L77_SYMS.length - 1))];
+        };
+        const a = pick(), b = pick(), c = pick();
+        document.getElementById('l77r1').textContent = a;
+        document.getElementById('l77r2').textContent = b;
+        document.getElementById('l77r3').textContent = c;
+        let mult = 0;
+        if (a === '7️⃣' && b === '7️⃣' && c === '7️⃣') mult = 77;
+        else if (a === b && b === c) mult = 10;
+        else if ([a, b, c].filter(x => x === '7️⃣').length === 2) mult = 3;
+        else if (a === b || b === c || a === c) mult = 1.5;
+        const win = Math.round(l77Bet * mult);
+        state.coins += win;
+        renderWallet();
+        await syncCoins();
+        document.getElementById('l77Result').textContent = win > 0 ? `🎉 ${mult}x QAZANC! +${win.toLocaleString()} 🪙!` : 'Bu dəfə çıxmadı, yenidən fırlat!';
+        if (win > 0) showToast(`🎰 Lucky 77: +${win.toLocaleString()} 🪙 uddunuz!`);
+        l77Spinning = false;
+      }, 550);
+    });
+
+    updateAuthUI();
         document.getElementById('authModal').classList.add('hidden');
         showToast('Xoş gəldiniz, ' + state.user.username + '!');
       } catch (e) { showToast('Bu ad və ya e-poçt artıq var!'); }
