@@ -143,8 +143,8 @@
         <div id="privacyWatermark" class="hidden pointer-events-none fixed inset-0 z-40 flex items-center justify-center opacity-15 text-amber-200 text-2xl font-extrabold rotate-[-24deg]"></div>
         <div id="micRequestsBox" class="hidden relative z-10 space-y-1"></div>
         <div class="grid grid-cols-4 gap-2" id="seatsGrid"></div>
-        <div class="relative z-10 mt-auto space-y-2">
-        <div id="roomChatBox" class="h-28 overflow-y-auto bg-black/20 backdrop-blur-[2px] rounded-2xl p-2 border border-white/10 space-y-1 text-xs"></div>
+        <div id="roomBottomPanel" class="relative z-20 mt-auto space-y-2">
+        <div id="roomChatBox" class="h-28 overflow-y-auto bg-black/15 rounded-2xl p-2 border border-white/10 space-y-1 text-xs"></div>
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">❤️</button>
           <button type="button" class="emoji-btn px-2 py-1 rounded-lg bg-purple-900/60 text-sm shrink-0">🔥</button>
@@ -648,8 +648,8 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    if ('caches' in window && localStorage.getItem('hope_ver') !== 'v13') {
-      localStorage.setItem('hope_ver', 'v13');
+    if ('caches' in window && localStorage.getItem('hope_ver') !== 'v14') {
+      localStorage.setItem('hope_ver', 'v14');
       caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => location.reload(true));
     }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
@@ -908,8 +908,14 @@
       document.getElementById('seatsGrid').classList.remove('hidden');
       document.getElementById('pkBox').classList.toggle('hidden', currentRoomIsVideo);
       const vr = document.getElementById('view-room');
-      if (currentRoomIsVideo) { vr.classList.add('min-h-full', 'bg-transparent', 'border-0'); }
-      else { vr.classList.remove('min-h-full', 'bg-transparent', 'border-0'); }
+      const rbp = document.getElementById('roomBottomPanel');
+      if (currentRoomIsVideo) {
+        vr.classList.add('fixed', 'inset-0', 'z-30', 'h-[100dvh]', 'bg-transparent', 'border-0', 'justify-between');
+        rbp.className = 'relative z-20 mt-auto space-y-1.5 pt-2';
+      } else {
+        vr.classList.remove('fixed', 'inset-0', 'z-30', 'h-[100dvh]', 'bg-transparent', 'border-0', 'justify-between');
+        rbp.className = 'relative z-20 mt-auto space-y-2';
+      }
       renderSeats(roomSeats);
       updateFollowBtn(document.getElementById('roomFollowBtn'), host);
       const userName = state.user ? state.user.username : 'Qonaq';
@@ -960,8 +966,8 @@
       const g = document.getElementById('seatsGrid');
       if (currentRoomIsVideo) {
         g.className = roomSeats.length > 6
-          ? 'fixed right-2 top-16 z-20 grid grid-cols-2 gap-1.5 max-h-[46vh] overflow-y-auto pr-0.5'
-          : 'fixed right-2 top-16 z-20 flex flex-col gap-1.5 max-h-[48vh] overflow-y-auto pr-0.5';
+          ? 'fixed right-2 top-16 z-20 grid grid-cols-2 gap-1 max-h-[38vh] overflow-y-auto pr-0.5'
+          : 'fixed right-2 top-16 z-20 flex flex-col gap-1.5 max-h-[42vh] overflow-y-auto pr-0.5';
       } else {
         g.className = 'grid gap-2 ' + (roomSeats.length <= 2 ? 'grid-cols-2' : (roomSeats.length === 4 ? 'grid-cols-2' : (roomSeats.length === 6 ? 'grid-cols-3' : 'grid-cols-4')));
       }
