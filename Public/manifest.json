@@ -1,0 +1,15 @@
+{
+  "name": "Hope — Canlı Səsli Otaq",
+  "short_name": "Hope",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120b24",
+  "theme_color": "#160d2b",
+  "icons": [
+    {
+      "src": "https://iridescent-smakager-4bfe0d.netlify.app/icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}
